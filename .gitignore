@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Environment / secrets
+.env
+.env.local
+
+# BridgeWork runtime data (per-worker memory + local DB)
+memory/workers/
+*.db
+bridgework.db
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
