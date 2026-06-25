@@ -29,3 +29,5 @@ A human-readable log of progress. Newest at the top.
 - Live-verified: uvicorn serves the SPA + API; the outcome feedback loop nudged a
   provider's blended placement score 87 → 91 after a `placed` event — the adaptive-
   improvement loop working on screen.
+- Wrote the written Q&A submission (`docs/submission.md`) and the ~5-minute pitch script +
+  slide outline (`docs/pitch.md`).

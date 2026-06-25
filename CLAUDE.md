@@ -122,6 +122,16 @@ bump the version in BOTH this section and the JSON, and append a §6 entry.
 - 2026-06-25 — `final_score` weights set to coverage 0.55 / adjacency 0.45 / demand 0.05,
   so a role you 70% qualify for and can finish in ~3 months beats a role you mostly
   qualify for but is a big leap. This encodes the spec's "shortest viable bridge" thesis.
+- 2026-06-25 — Prototype built end-to-end (FastAPI backend + vanilla-JS SPA) and verified:
+  13 unit tests pass; the deterministic engine on the Raj persona ranks Production Planner
+  (84%) and Supply Chain Analyst / Green Energy (83%) at the top, with the aspirational
+  Energy Data Analyst at 24% — confirming the adjacency penalty works. Decision: keep the
+  datasets honest and let the transparent scoring pick the order; do NOT hand-rig a
+  predetermined "hero" role (it would undermine the explainability selling point).
+- 2026-06-25 — Verified the outcome→provider feedback loop live: a `placed` event nudged a
+  provider's blended placement score 87 → 91 (0.7·seed + 0.3·empirical), as designed.
+- 2026-06-25 — Drafted the submission Q&A (`docs/submission.md`) and the pitch script +
+  slide outline (`docs/pitch.md`).
 
 ---
 
