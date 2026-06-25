@@ -1,0 +1,83 @@
+{
+  "_comment": "Curated accredited-provider stubs. outcome_score (0-100) is a placement-rate proxy (% of graduates placed within 6 months) — hand-seeded, and nudged at runtime by the outcome tracker (0.7*seed + 0.3*empirical). Modules map to taxonomy skill_ids with the target_level a learner reaches on completion. Provider selection for a bridge ranks by 0.6*outcome + 0.25*gap-coverage + 0.15*affordability.",
+  "providers": [
+    {
+      "id": "prov.openlearn_analytics",
+      "name": "OpenLearn Analytics Institute",
+      "accreditation": "Ofqual-recognised",
+      "outcome_score": 87,
+      "seed_outcome_score": 87,
+      "modules": [
+        { "module_id": "mod.sql_foundations", "title": "SQL for Business Analysts", "teaches_skills": [ { "skill_id": "data.sql_querying", "target_level": 3 }, { "skill_id": "data.data_literacy", "target_level": 3 } ], "duration_weeks": 6, "cost": { "currency": "GBP", "amount": 450 }, "delivery": "online_part_time" },
+        { "module_id": "mod.data_viz_essentials", "title": "Data Visualization Essentials", "teaches_skills": [ { "skill_id": "data.data_visualization", "target_level": 3 } ], "duration_weeks": 4, "cost": { "currency": "GBP", "amount": 350 }, "delivery": "online_self_paced" },
+        { "module_id": "mod.spreadsheet_modeling_pro", "title": "Spreadsheet Modeling Pro", "teaches_skills": [ { "skill_id": "data.spreadsheet_modeling", "target_level": 4 } ], "duration_weeks": 5, "cost": { "currency": "GBP", "amount": 400 }, "delivery": "online_part_time" }
+      ]
+    },
+    {
+      "id": "prov.greenskills_academy",
+      "name": "GreenSkills Academy",
+      "accreditation": "City & Guilds accredited",
+      "outcome_score": 81,
+      "seed_outcome_score": 81,
+      "modules": [
+        { "module_id": "mod.renewable_supply_chains", "title": "Renewable Energy Supply Chains", "teaches_skills": [ { "skill_id": "ops.supply_chain", "target_level": 4 }, { "skill_id": "stake.vendor_management", "target_level": 3 } ], "duration_weeks": 8, "cost": { "currency": "GBP", "amount": 600 }, "delivery": "hybrid" },
+        { "module_id": "mod.sustainability_reporting", "title": "Sustainability & Carbon Reporting", "teaches_skills": [ { "skill_id": "comp.regulatory_compliance", "target_level": 3 }, { "skill_id": "comms.written_communication", "target_level": 3 } ], "duration_weeks": 6, "cost": { "currency": "GBP", "amount": 500 }, "delivery": "online_part_time" }
+      ]
+    },
+    {
+      "id": "prov.northbridge_college",
+      "name": "Northbridge Technical College",
+      "accreditation": "Ofqual-recognised",
+      "outcome_score": 79,
+      "seed_outcome_score": 79,
+      "modules": [
+        { "module_id": "mod.production_planning_cert", "title": "Production Planning Certificate", "teaches_skills": [ { "skill_id": "ops.scheduling_resourcing", "target_level": 4 }, { "skill_id": "ops.quality_control", "target_level": 3 } ], "duration_weeks": 10, "cost": { "currency": "GBP", "amount": 700 }, "delivery": "hybrid" },
+        { "module_id": "mod.lean_process_improvement", "title": "Lean Process Improvement", "teaches_skills": [ { "skill_id": "ops.process_optimization", "target_level": 4 }, { "skill_id": "proj.change_management", "target_level": 3 } ], "duration_weeks": 8, "cost": { "currency": "GBP", "amount": 650 }, "delivery": "in_person" }
+      ]
+    },
+    {
+      "id": "prov.digital_futures",
+      "name": "Digital Futures Training",
+      "accreditation": "CompTIA / ITIL partner",
+      "outcome_score": 84,
+      "seed_outcome_score": 84,
+      "modules": [
+        { "module_id": "mod.cloud_ops_fundamentals", "title": "Cloud Operations Fundamentals", "teaches_skills": [ { "skill_id": "tech.systems_administration", "target_level": 3 }, { "skill_id": "tech.digital_tooling", "target_level": 3 } ], "duration_weeks": 8, "cost": { "currency": "GBP", "amount": 550 }, "delivery": "online_part_time" },
+        { "module_id": "mod.itil_service_mgmt", "title": "IT Service Management (ITIL Foundation)", "teaches_skills": [ { "skill_id": "stake.customer_relations", "target_level": 3 }, { "skill_id": "tech.technical_documentation", "target_level": 3 } ], "duration_weeks": 6, "cost": { "currency": "GBP", "amount": 480 }, "delivery": "online_self_paced" }
+      ]
+    },
+    {
+      "id": "prov.healthops_partners",
+      "name": "HealthOps Partners",
+      "accreditation": "Skills for Health endorsed",
+      "outcome_score": 76,
+      "seed_outcome_score": 76,
+      "modules": [
+        { "module_id": "mod.healthcare_admin_pathways", "title": "Healthcare Admin Pathways", "teaches_skills": [ { "skill_id": "comp.regulatory_compliance", "target_level": 3 }, { "skill_id": "ops.scheduling_resourcing", "target_level": 3 } ], "duration_weeks": 8, "cost": { "currency": "GBP", "amount": 520 }, "delivery": "hybrid" },
+        { "module_id": "mod.digital_health_systems", "title": "Digital Health Systems", "teaches_skills": [ { "skill_id": "tech.digital_tooling", "target_level": 3 }, { "skill_id": "stake.customer_relations", "target_level": 3 } ], "duration_weeks": 6, "cost": { "currency": "GBP", "amount": 470 }, "delivery": "online_part_time" }
+      ]
+    },
+    {
+      "id": "prov.metrolytics",
+      "name": "Metrolytics Data School",
+      "accreditation": "Ofqual-recognised",
+      "outcome_score": 72,
+      "seed_outcome_score": 72,
+      "modules": [
+        { "module_id": "mod.data_literacy_bootcamp", "title": "Data Literacy Bootcamp", "teaches_skills": [ { "skill_id": "data.data_literacy", "target_level": 4 } ], "duration_weeks": 5, "cost": { "currency": "GBP", "amount": 380 }, "delivery": "online_self_paced" },
+        { "module_id": "mod.intro_sql", "title": "Intro to SQL", "teaches_skills": [ { "skill_id": "data.sql_querying", "target_level": 2 } ], "duration_weeks": 4, "cost": { "currency": "GBP", "amount": 300 }, "delivery": "online_self_paced" }
+      ]
+    },
+    {
+      "id": "prov.safetyfirst_institute",
+      "name": "SafetyFirst Institute",
+      "accreditation": "NEBOSH accredited",
+      "outcome_score": 83,
+      "seed_outcome_score": 83,
+      "modules": [
+        { "module_id": "mod.workplace_hse_cert", "title": "Workplace Health, Safety & Environment Certificate", "teaches_skills": [ { "skill_id": "comp.health_safety", "target_level": 3 }, { "skill_id": "comp.risk_management", "target_level": 3 } ], "duration_weeks": 5, "cost": { "currency": "GBP", "amount": 420 }, "delivery": "in_person" },
+        { "module_id": "mod.quality_compliance", "title": "Quality & Compliance Practitioner", "teaches_skills": [ { "skill_id": "ops.quality_control", "target_level": 4 }, { "skill_id": "comp.regulatory_compliance", "target_level": 3 } ], "duration_weeks": 7, "cost": { "currency": "GBP", "amount": 560 }, "delivery": "hybrid" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+# BridgeWork — Project Memory (CLAUDE.md)
+
+This file is the **project/dev memory** for everyone (humans + AI agents) building
+BridgeWork. It is NOT product data about an end user — per-worker data lives in
+`memory/workers/<id>.md`. Keep the two separate.
+
+Sections §4–§6 evolve over time (see the evolution rules at the bottom). Section §1
+is **authoritative** and changes only with explicit sign-off.
+
+---
+
+## 1. Competition Rules (AUTHORITATIVE — do not edit without sign-off)
+
+Entry: **Creator Colosseum Startup Competition** (global, online, free).
+
+- **Eligibility:** student founders aged **13–18**.
+- **What to build:** a realistic startup concept that addresses a clear problem with a
+  thoughtful, practical solution. Early-stage is fine; clarity, originality, and
+  feasibility matter more than completeness. A technical/coding component should ship a
+  **public GitHub repo**.
+- **What to submit (in question:answer format, as an uploaded document):**
+  1. A written description of the startup idea.
+  2. The problem being solved and why it matters.
+  3. A detailed explanation of the solution and how it works.
+  4. A basic execution / business plan.
+  5. Identification of target users / market.
+  - Plus (recommended): a ~5-minute pitch video; mockups/prototypes.
+- **Judging criteria & weights (design every decision around these):**
+  | Criterion | Weight | What it rewards |
+  |---|---|---|
+  | **Effort & Work Ethic** | **40%** | Effort that is *shown and measurable* — visible thought, countable work |
+  | **Feasibility & Execution** | **25%** | A realistic plan; thoughtful, functional implementation; real-world workability |
+  | **Potential Impact** | **25%** | A meaningful problem; real value; clearly defined audience the solution serves |
+  | **Communication & Clarity** | **10%** | Clear idea, materials, demo; vision + plan well communicated |
+  - Judged on originality, clarity, feasibility, and real-world impact **rather than polish or completeness.**
+
+**Implication for this repo:** the 40% Effort criterion is the dominant lever and must be
+*measurable*. Maintain a clean incremental commit history, the Decisions Log (§6),
+`CHANGELOG.md`, curated datasets with provenance, tests, and docstrings.
+
+---
+
+## 2. Product North Star
+
+BridgeWork finds the **shortest viable skill bridge** between where a displaced
+mid-career worker (40–55) stands today and an adjacent, growing role the labour market
+needs them in. The logic runs **worker-first** (extract their transferable skills, then
+project outward to roles) — the opposite of course-catalogue platforms. The single
+metric of success is **employment outcome** (got a job, at what salary, in how long) —
+never course completions or satisfaction scores.
+
+---
+
+## 3. Architecture Conventions
+
+- **Stack:** Python + FastAPI backend; vanilla-JS SPA served by FastAPI; SQLite +
+  per-worker markdown memory.
+- **Pydantic v2** everywhere for API models and LLM structured outputs.
+- **Claude API (authoritative — follow exactly):**
+  - Official `anthropic` Python SDK; `anthropic.Anthropic()` reads `ANTHROPIC_API_KEY`.
+  - Model: **`claude-opus-4-8`** by default. (`claude-haiku-4-5` is an allowed cost lever
+    for the structured-extraction pass — if used, log it in §6 / DECISIONS.md.)
+  - Reasoning calls use `thinking={"type": "adaptive"}`.
+  - **NEVER** pass `temperature`, `top_p`, `top_k`, or `budget_tokens` (400 on opus-4-8).
+  - Structured outputs via `client.messages.parse(..., output_format=PydanticModel)` →
+    `response.parsed_output`. Keep LLM schemas flat (no `minLength`/`minimum`/recursion);
+    enforce numeric ranges in the prompt + a Python clamp.
+  - Chat via `client.messages.stream(...)`; never parse JSON out of the token stream —
+    run extraction as a **separate** call after the turn.
+- **Division of labour:** the **LLM extracts & narrates**; **Python scores & ranks**
+  (deterministic, reproducible, rendered on screen as an audit trail).
+- **Session-end harvest:** when a working session produces durable project learnings,
+  propose Decisions-Log (§6) entries for them; append the approved ones.
+
+---
+
+## 4. Domain Taxonomy — v1 (SOURCE OF TRUTH: `data/taxonomy.json`)
+
+Every skill referenced anywhere (worker profiles, role requirements, provider modules,
+gaps) MUST use a `skill_id` from this taxonomy. Levels are integers **1–5**
+(1 = aware/basic, 3 = independently competent, 5 = expert/can lead others).
+
+8 categories, 26 skills (`category` → `skill_id`):
+
+- **ops** — `ops.process_optimization`, `ops.supply_chain`, `ops.scheduling_resourcing`, `ops.quality_control`
+- **lead** — `lead.team_management`, `lead.training_mentoring`, `lead.conflict_resolution`
+- **data** — `data.data_literacy`, `data.spreadsheet_modeling`, `data.sql_querying`, `data.data_visualization`
+- **stake** — `stake.negotiation`, `stake.customer_relations`, `stake.vendor_management`
+- **comp** — `comp.regulatory_compliance`, `comp.health_safety`, `comp.risk_management`
+- **tech** — `tech.systems_administration`, `tech.digital_tooling`, `tech.technical_documentation`
+- **proj** — `proj.project_coordination`, `proj.budget_management`, `proj.change_management`
+- **comms** — `comms.written_communication`, `comms.presentation`, `comms.cross_cultural`
+
+`data/taxonomy.json` carries a matching `"version"` field. If the taxonomy changes,
+bump the version in BOTH this section and the JSON, and append a §6 entry.
+
+---
+
+## 5. Data Contracts
+
+- `data/taxonomy.json` — `{version, prerequisites, skills:[{skill_id, category, label, definition}]}`.
+- `data/roles.json` — roles with `required_skills:[{skill_id, weight(0–1), min_level(1–5)}]`,
+  `sector` ∈ {green_energy, digital_infrastructure, healthcare_operations, advanced_manufacturing},
+  `typical_salary_band`, `demand_signal(0–100)`, `adjacency_hints`.
+- `data/providers.json` — providers with `outcome_score(0–100)` and `modules:[{teaches_skills:[{skill_id, target_level}], duration_weeks, cost}]`.
+- Scoring (deterministic, in `backend/matching.py`):
+  `coverage = Σ(w·clamp(level/min_level,0,1)) / Σw`;
+  `adjacency = clamp(1 − 0.18·n_gaps − 0.06·level_deficit, 0, 1)` (+0.05 adjacency-hint bonus, capped);
+  `final = 0.55·coverage + 0.45·adjacency + 0.05·(demand/100)`.
+- Bridge total duration must land **12–26 weeks** (3–6 months); clamp/trim to fit.
+
+---
+
+## 6. Decisions Log (APPEND-ONLY, newest at bottom)
+
+- 2026-06-25 — Created public repo `creator-colosseum-bridgework`. Initial commit = spec.
+- 2026-06-25 — Stack locked: Python + FastAPI + vanilla-JS SPA; SQLite + per-worker
+  markdown memory. Rationale: reliable clone-to-run, one language surface for a solo build.
+- 2026-06-25 — Adopted transferable-skills **taxonomy v1** (8 categories, 26 skills).
+- 2026-06-25 — Matching split: LLM extracts skills + writes adjacency/bridge rationale;
+  Python does all numeric scoring so the ranking is reproducible and explainable on screen.
+- 2026-06-25 — `final_score` weights set to coverage 0.55 / adjacency 0.45 / demand 0.05,
+  so a role you 70% qualify for and can finish in ~3 months beats a role you mostly
+  qualify for but is a big leap. This encodes the spec's "shortest viable bridge" thesis.
+
+---
+
+### How this file evolves (the mechanism)
+
+1. **Append** a dated bullet to §6 on any durable decision (a tuned weight, a new
+   convention, a renamed skill). Never rewrite history — only append.
+2. **Version** §4: if the taxonomy changes, bump the version here and in
+   `data/taxonomy.json` together, then add a §6 entry pointing at the change.
+3. **Trigger:** update on data-contract changes, scoring-constant tuning, new
+   role/sector categories, or a recurring chat insight becoming a rule. Routine code
+   edits do NOT trigger an update.
+4. **Authority:** §1 is locked (sign-off only); §4–§6 evolve freely so the AI can never
+   corrupt the locked competition facts.

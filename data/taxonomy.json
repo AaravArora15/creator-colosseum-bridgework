@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "level_scale": {
+    "1": "aware / basic exposure",
+    "2": "can do with support",
+    "3": "independently competent",
+    "4": "advanced / handles complexity",
+    "5": "expert / can lead and teach others"
+  },
+  "prerequisites": {
+    "data.sql_querying": ["data.data_literacy"],
+    "data.data_visualization": ["data.data_literacy"],
+    "data.spreadsheet_modeling": ["data.data_literacy"],
+    "proj.change_management": ["proj.project_coordination"],
+    "comp.risk_management": ["comp.regulatory_compliance"]
+  },
+  "skills": [
+    { "skill_id": "ops.process_optimization", "category": "ops", "label": "Process optimization", "definition": "Improving throughput, cost, or quality of a repeatable operational process." },
+    { "skill_id": "ops.supply_chain", "category": "ops", "label": "Supply chain coordination", "definition": "Managing multi-node flow of goods/materials under time and cost constraints." },
+    { "skill_id": "ops.scheduling_resourcing", "category": "ops", "label": "Scheduling & resourcing", "definition": "Allocating people, assets, and time against demand." },
+    { "skill_id": "ops.quality_control", "category": "ops", "label": "Quality control", "definition": "Inspecting outputs against standards and root-causing defects." },
+
+    { "skill_id": "lead.team_management", "category": "lead", "label": "Team management", "definition": "Directing, motivating, and developing a team toward targets." },
+    { "skill_id": "lead.training_mentoring", "category": "lead", "label": "Training & mentoring", "definition": "Upskilling others; onboarding; knowledge transfer." },
+    { "skill_id": "lead.conflict_resolution", "category": "lead", "label": "Conflict resolution", "definition": "De-escalating and resolving interpersonal or operational disputes." },
+
+    { "skill_id": "data.data_literacy", "category": "data", "label": "Data literacy", "definition": "Reading dashboards and reports; understanding metrics and trends." },
+    { "skill_id": "data.spreadsheet_modeling", "category": "data", "label": "Spreadsheet modeling", "definition": "Building analyses and models in Excel/Sheets." },
+    { "skill_id": "data.sql_querying", "category": "data", "label": "SQL & querying", "definition": "Extracting and aggregating data from databases." },
+    { "skill_id": "data.data_visualization", "category": "data", "label": "Data visualization", "definition": "Communicating findings via charts and BI tools." },
+
+    { "skill_id": "stake.negotiation", "category": "stake", "label": "Negotiation", "definition": "Reaching agreements with suppliers or partners under pressure." },
+    { "skill_id": "stake.customer_relations", "category": "stake", "label": "Customer/client relations", "definition": "Managing external relationships and expectations." },
+    { "skill_id": "stake.vendor_management", "category": "stake", "label": "Vendor management", "definition": "Selecting and governing third-party providers." },
+
+    { "skill_id": "comp.regulatory_compliance", "category": "comp", "label": "Regulatory compliance", "definition": "Operating within sector rules; audits; documentation." },
+    { "skill_id": "comp.health_safety", "category": "comp", "label": "Health & safety", "definition": "Applying workplace health-and-safety standards." },
+    { "skill_id": "comp.risk_management", "category": "comp", "label": "Risk management", "definition": "Identifying, rating, and mitigating operational risk." },
+
+    { "skill_id": "tech.systems_administration", "category": "tech", "label": "Systems operation", "definition": "Operating or configuring business systems (ERP, WMS, CRM)." },
+    { "skill_id": "tech.digital_tooling", "category": "tech", "label": "Digital tooling", "definition": "General software fluency; SaaS adoption; basic automation." },
+    { "skill_id": "tech.technical_documentation", "category": "tech", "label": "Technical documentation", "definition": "Writing and maintaining procedures, specs, and runbooks." },
+
+    { "skill_id": "proj.project_coordination", "category": "proj", "label": "Project coordination", "definition": "Planning tasks, dependencies, and milestones; keeping work on track." },
+    { "skill_id": "proj.budget_management", "category": "proj", "label": "Budget management", "definition": "Owning or forecasting a budget; cost control." },
+    { "skill_id": "proj.change_management", "category": "proj", "label": "Change management", "definition": "Rolling out new processes or tools to an organization." },
+
+    { "skill_id": "comms.written_communication", "category": "comms", "label": "Written communication", "definition": "Clear reports, emails, and business writing." },
+    { "skill_id": "comms.presentation", "category": "comms", "label": "Presentation & facilitation", "definition": "Presenting to groups; running meetings and workshops." },
+    { "skill_id": "comms.cross_cultural", "category": "comms", "label": "Cross-cultural communication", "definition": "Working effectively across cultural and language contexts." }
+  ]
+}

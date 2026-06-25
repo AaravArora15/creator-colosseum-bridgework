@@ -1,0 +1,59 @@
+# Demo persona — Raj Mehta, 48, Logistics Manager
+
+A replayable seed persona for the end-to-end demo. Paste the **Story** below into the
+"Tell your story" chat to reproduce the canonical demo path.
+
+## Story (paste this into the chat)
+
+> I'm Raj, 48. I spent 24 years in logistics — the last 11 as a logistics manager for a
+> regional distribution firm running three depots. I planned delivery routes for a fleet
+> of 40 vehicles, managed a team of 18 across two shifts, and owned a £2 million annual
+> operations budget. I negotiated rates with haulage subcontractors and pretty much lived
+> in our warehouse management system and a mountain of spreadsheets — I used the numbers to
+> make real-time calls when a route fell over. Six months ago the firm moved to a
+> third-party logistics platform and made my whole layer redundant. I've got a mortgage and
+> two kids. I don't want to start from zero, but I honestly don't know where 24 years of
+> this actually fits anymore.
+
+## Skills the system should extract (expected SkillsProfile)
+
+| skill_id | level | evidence |
+|---|---|---|
+| `ops.supply_chain` | 5 | "ran three depots, route planning for a fleet of 40 vehicles" |
+| `ops.scheduling_resourcing` | 5 | "a team of 18 across two shifts" |
+| `ops.process_optimization` | 4 | "made real-time calls when a route fell over" |
+| `lead.team_management` | 4 | "managed a team of 18" |
+| `stake.negotiation` | 4 | "negotiated rates with haulage subcontractors" |
+| `stake.vendor_management` | 4 | "managed haulage subcontractors / 3PL relationships" |
+| `proj.budget_management` | 4 | "owned a £2 million annual operations budget" |
+| `tech.systems_administration` | 3 | "lived in our warehouse management system" |
+| `data.spreadsheet_modeling` | 3 | "a mountain of spreadsheets" |
+| `data.data_literacy` | 3 | "used the numbers to make real-time calls" |
+
+(Notably absent → the gap: `data.sql_querying`.)
+
+## Roles that should surface (top 3 by final_score)
+
+1. **Supply Chain Analyst (Green Energy)** `role.green.supply_chain_analyst` — the hero
+   match. High coverage (supply_chain L5 ≥ 4; data_literacy & spreadsheet met); only real
+   gap is `data.sql_querying` (0→2). High adjacency, and an adjacency-hint match on
+   "logistics manager".
+2. **Production Planner (Advanced Manufacturing)** `role.mfg.production_planner` —
+   scheduling_resourcing L5 and supply_chain L5 dominate; small `ops.quality_control` gap.
+3. **Solar Installation Coordinator** `role.green.solar_install_coordinator` —
+   project_coordination / scheduling / vendor_management map well; gap is
+   `comp.health_safety` (0→3).
+
+A role like **Energy Data Analyst** (`role.green.energy_data_analyst`) should score lower
+— it needs data_literacy L4 + sql L3 + viz L3, i.e. several new skills — correctly
+demonstrating the adjacency penalty rejecting an aspirational leap.
+
+## Recommended bridge (for the hero role)
+
+- Gap: `{ data.sql_querying: 0 → 2 }`.
+- **Module:** "SQL for Business Analysts" — `prov.openlearn_analytics` (outcome_score 87,
+  the highest-outcome provider covering this gap), 6 weeks, ~£450, online part-time.
+- **Optional follow-on:** "Renewable Energy Supply Chains" — `prov.greenskills_academy`
+  (81) — to contextualize existing supply-chain expertise for green energy, if it keeps
+  the total ≤ 26 weeks.
+- **Total:** ~6–14 weeks (well inside 3–6 months); `coverage_after` ≈ 0.95.

@@ -1,0 +1,213 @@
+{
+  "_comment": "Curated growth-sector roles deliberately seeded so common displaced-worker backgrounds (logistics manager, factory supervisor, admin coordinator, bank teller, data-entry) reach 1-3 roles cheaply, while aspirational leaps score low. Required-skill min_levels and weights are hand-set from public job-posting patterns; demand_signal is a 0-100 stub for hiring heat (later replaced by a live job feed). Sectors: green_energy, digital_infrastructure, healthcare_operations, advanced_manufacturing.",
+  "roles": [
+    {
+      "id": "role.green.supply_chain_analyst",
+      "title": "Supply Chain Analyst (Green Energy)",
+      "sector": "green_energy",
+      "short_description": "Analyzes renewable-component supply chains to cut cost, carbon, and lead time for a clean-energy manufacturer.",
+      "required_skills": [
+        { "skill_id": "ops.supply_chain", "weight": 1.0, "min_level": 4 },
+        { "skill_id": "data.data_literacy", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "data.spreadsheet_modeling", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "data.sql_querying", "weight": 0.7, "min_level": 2 },
+        { "skill_id": "stake.vendor_management", "weight": 0.6, "min_level": 3 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 34000, "high": 45000 },
+      "demand_signal": 82,
+      "adjacency_hints": ["logistics manager", "warehouse supervisor", "procurement officer"]
+    },
+    {
+      "id": "role.digital.ops_coordinator",
+      "title": "Operations Coordinator (Digital Health)",
+      "sector": "healthcare_operations",
+      "short_description": "Keeps a digital-health service running smoothly: coordinates teams, tracks operational metrics, and manages day-to-day delivery.",
+      "required_skills": [
+        { "skill_id": "ops.process_optimization", "weight": 1.0, "min_level": 3 },
+        { "skill_id": "proj.project_coordination", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "data.data_literacy", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "tech.digital_tooling", "weight": 0.7, "min_level": 3 },
+        { "skill_id": "stake.customer_relations", "weight": 0.6, "min_level": 3 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 30000, "high": 40000 },
+      "demand_signal": 78,
+      "adjacency_hints": ["operations supervisor", "team leader", "admin coordinator"]
+    },
+    {
+      "id": "role.mfg.production_planner",
+      "title": "Production Planner (Advanced Manufacturing)",
+      "sector": "advanced_manufacturing",
+      "short_description": "Plans and sequences production to meet demand on time and on budget while balancing materials and capacity.",
+      "required_skills": [
+        { "skill_id": "ops.scheduling_resourcing", "weight": 1.0, "min_level": 4 },
+        { "skill_id": "ops.supply_chain", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "data.data_literacy", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "data.spreadsheet_modeling", "weight": 0.7, "min_level": 3 },
+        { "skill_id": "ops.quality_control", "weight": 0.6, "min_level": 2 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 33000, "high": 43000 },
+      "demand_signal": 71,
+      "adjacency_hints": ["logistics manager", "factory supervisor", "warehouse supervisor"]
+    },
+    {
+      "id": "role.green.solar_install_coordinator",
+      "title": "Solar Installation Coordinator",
+      "sector": "green_energy",
+      "short_description": "Coordinates solar-panel installation crews, schedules jobs, manages subcontractors, and keeps sites safe and on schedule.",
+      "required_skills": [
+        { "skill_id": "proj.project_coordination", "weight": 1.0, "min_level": 3 },
+        { "skill_id": "ops.scheduling_resourcing", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "comp.health_safety", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "stake.vendor_management", "weight": 0.7, "min_level": 3 },
+        { "skill_id": "lead.team_management", "weight": 0.6, "min_level": 3 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 32000, "high": 42000 },
+      "demand_signal": 80,
+      "adjacency_hints": ["logistics manager", "site supervisor", "operations supervisor"]
+    },
+    {
+      "id": "role.digital.data_center_ops_tech",
+      "title": "Data Center Operations Technician",
+      "sector": "digital_infrastructure",
+      "short_description": "Operates and monitors data-center systems, follows safety and risk procedures, and documents incidents and maintenance.",
+      "required_skills": [
+        { "skill_id": "tech.systems_administration", "weight": 1.0, "min_level": 3 },
+        { "skill_id": "comp.health_safety", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "comp.risk_management", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "tech.technical_documentation", "weight": 0.7, "min_level": 2 },
+        { "skill_id": "tech.digital_tooling", "weight": 0.6, "min_level": 3 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 30000, "high": 41000 },
+      "demand_signal": 85,
+      "adjacency_hints": ["facilities technician", "maintenance supervisor", "operations supervisor"]
+    },
+    {
+      "id": "role.health.care_ops_admin",
+      "title": "Healthcare Operations Administrator",
+      "sector": "healthcare_operations",
+      "short_description": "Runs the administrative backbone of a healthcare service: compliance, scheduling, records, and process improvement.",
+      "required_skills": [
+        { "skill_id": "ops.process_optimization", "weight": 1.0, "min_level": 3 },
+        { "skill_id": "comp.regulatory_compliance", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "comms.written_communication", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "tech.digital_tooling", "weight": 0.7, "min_level": 3 },
+        { "skill_id": "ops.scheduling_resourcing", "weight": 0.6, "min_level": 3 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 26000, "high": 35000 },
+      "demand_signal": 74,
+      "adjacency_hints": ["admin coordinator", "office manager", "bank teller"]
+    },
+    {
+      "id": "role.mfg.quality_compliance_officer",
+      "title": "Quality & Compliance Officer (Manufacturing)",
+      "sector": "advanced_manufacturing",
+      "short_description": "Owns product quality and regulatory compliance on the manufacturing floor: audits, documentation, and risk control.",
+      "required_skills": [
+        { "skill_id": "ops.quality_control", "weight": 1.0, "min_level": 4 },
+        { "skill_id": "comp.regulatory_compliance", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "tech.technical_documentation", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "comp.risk_management", "weight": 0.7, "min_level": 3 },
+        { "skill_id": "data.data_literacy", "weight": 0.6, "min_level": 2 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 31000, "high": 42000 },
+      "demand_signal": 68,
+      "adjacency_hints": ["factory supervisor", "quality inspector", "operations supervisor"]
+    },
+    {
+      "id": "role.digital.it_service_coordinator",
+      "title": "IT Service Desk Coordinator",
+      "sector": "digital_infrastructure",
+      "short_description": "Coordinates an IT service desk: manages customer requests, documents fixes, and keeps a small support team on track.",
+      "required_skills": [
+        { "skill_id": "stake.customer_relations", "weight": 1.0, "min_level": 3 },
+        { "skill_id": "tech.digital_tooling", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "proj.project_coordination", "weight": 0.8, "min_level": 2 },
+        { "skill_id": "tech.technical_documentation", "weight": 0.7, "min_level": 2 },
+        { "skill_id": "lead.team_management", "weight": 0.6, "min_level": 2 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 27000, "high": 36000 },
+      "demand_signal": 76,
+      "adjacency_hints": ["admin coordinator", "customer service lead", "bank teller"]
+    },
+    {
+      "id": "role.green.energy_data_analyst",
+      "title": "Energy Data Analyst",
+      "sector": "green_energy",
+      "short_description": "Turns energy and generation data into insight: builds models, queries databases, and visualizes performance for a renewables firm.",
+      "required_skills": [
+        { "skill_id": "data.data_literacy", "weight": 1.0, "min_level": 4 },
+        { "skill_id": "data.spreadsheet_modeling", "weight": 0.9, "min_level": 4 },
+        { "skill_id": "data.sql_querying", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "data.data_visualization", "weight": 0.7, "min_level": 3 },
+        { "skill_id": "comp.regulatory_compliance", "weight": 0.6, "min_level": 2 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 35000, "high": 47000 },
+      "demand_signal": 79,
+      "adjacency_hints": ["data analyst", "reporting analyst", "finance analyst"]
+    },
+    {
+      "id": "role.health.patient_coordinator",
+      "title": "Patient Services Coordinator",
+      "sector": "healthcare_operations",
+      "short_description": "First point of contact for patients: schedules appointments, handles queries with empathy, and resolves conflicts calmly.",
+      "required_skills": [
+        { "skill_id": "stake.customer_relations", "weight": 1.0, "min_level": 4 },
+        { "skill_id": "ops.scheduling_resourcing", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "comms.written_communication", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "tech.digital_tooling", "weight": 0.7, "min_level": 2 },
+        { "skill_id": "lead.conflict_resolution", "weight": 0.6, "min_level": 3 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 24000, "high": 32000 },
+      "demand_signal": 72,
+      "adjacency_hints": ["bank teller", "customer service lead", "admin coordinator"]
+    },
+    {
+      "id": "role.mfg.process_improvement_lead",
+      "title": "Process Improvement Lead (Manufacturing)",
+      "sector": "advanced_manufacturing",
+      "short_description": "Leads continuous-improvement work on the floor: redesigns processes, drives change, and coaches teams through it.",
+      "required_skills": [
+        { "skill_id": "ops.process_optimization", "weight": 1.0, "min_level": 4 },
+        { "skill_id": "lead.team_management", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "data.data_literacy", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "proj.change_management", "weight": 0.7, "min_level": 3 },
+        { "skill_id": "proj.project_coordination", "weight": 0.6, "min_level": 3 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 38000, "high": 50000 },
+      "demand_signal": 66,
+      "adjacency_hints": ["factory supervisor", "operations manager", "team leader"]
+    },
+    {
+      "id": "role.digital.cloud_support_associate",
+      "title": "Cloud Support Associate",
+      "sector": "digital_infrastructure",
+      "short_description": "Supports cloud customers: troubleshoots issues, operates platform tooling, and writes up resolutions.",
+      "required_skills": [
+        { "skill_id": "tech.digital_tooling", "weight": 1.0, "min_level": 3 },
+        { "skill_id": "tech.systems_administration", "weight": 0.9, "min_level": 3 },
+        { "skill_id": "stake.customer_relations", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "tech.technical_documentation", "weight": 0.7, "min_level": 2 },
+        { "skill_id": "data.sql_querying", "weight": 0.6, "min_level": 2 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 28000, "high": 40000 },
+      "demand_signal": 83,
+      "adjacency_hints": ["IT support", "help desk", "admin coordinator"]
+    },
+    {
+      "id": "role.green.sustainability_reporting_analyst",
+      "title": "Sustainability Reporting Analyst",
+      "sector": "green_energy",
+      "short_description": "Compiles and reports an organization's sustainability and carbon data against regulatory frameworks.",
+      "required_skills": [
+        { "skill_id": "comp.regulatory_compliance", "weight": 1.0, "min_level": 3 },
+        { "skill_id": "data.data_literacy", "weight": 0.9, "min_level": 4 },
+        { "skill_id": "data.spreadsheet_modeling", "weight": 0.8, "min_level": 3 },
+        { "skill_id": "comms.written_communication", "weight": 0.7, "min_level": 3 },
+        { "skill_id": "data.data_visualization", "weight": 0.6, "min_level": 2 }
+      ],
+      "typical_salary_band": { "currency": "GBP", "low": 33000, "high": 44000 },
+      "demand_signal": 70,
+      "adjacency_hints": ["compliance officer", "reporting analyst", "admin coordinator"]
+    }
+  ]
+}
