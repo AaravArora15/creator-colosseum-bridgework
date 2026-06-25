@@ -32,21 +32,29 @@ A replayable seed persona for the end-to-end demo. Paste the **Story** below int
 
 (Notably absent → the gap: `data.sql_querying`.)
 
-## Roles that should surface (top 3 by final_score)
+## Roles that should surface (actual engine output, top of the ranking)
 
-1. **Supply Chain Analyst (Green Energy)** `role.green.supply_chain_analyst` — the hero
-   match. High coverage (supply_chain L5 ≥ 4; data_literacy & spreadsheet met); only real
-   gap is `data.sql_querying` (0→2). High adjacency, and an adjacency-hint match on
-   "logistics manager".
-2. **Production Planner (Advanced Manufacturing)** `role.mfg.production_planner` —
-   scheduling_resourcing L5 and supply_chain L5 dominate; small `ops.quality_control` gap.
-3. **Solar Installation Coordinator** `role.green.solar_install_coordinator` —
-   project_coordination / scheduling / vendor_management map well; gap is
-   `comp.health_safety` (0→3).
+The engine produces these (verified — see `tests/test_matching.py`):
 
-A role like **Energy Data Analyst** (`role.green.energy_data_analyst`) should score lower
-— it needs data_literacy L4 + sql L3 + viz L3, i.e. several new skills — correctly
-demonstrating the adjacency penalty rejecting an aspirational leap.
+1. **Production Planner (Advanced Manufacturing)** `role.mfg.production_planner` — **84%**
+   (coverage 0.85, adjacency 0.75). His scheduling/resourcing L5 and supply-chain L5 are
+   exactly the core; only gap is `ops.quality_control`.
+2. **Supply Chain Analyst (Green Energy)** `role.green.supply_chain_analyst` — **83%**
+   (coverage 0.825, adjacency 0.75). Only gap is `data.sql_querying` (0→2). **This is the
+   role the demo showcases** — it's a top match *and* it tells the green-economy story.
+3. **Process Improvement Lead (Manufacturing)** `role.mfg.process_improvement_lead` — ~53%.
+4. **Solar Installation Coordinator** `role.green.solar_install_coordinator` — ~49%.
+
+Crucially, **Energy Data Analyst** (`role.green.energy_data_analyst`) lands at only **~24%**
+— it needs data_literacy L4 + SQL L3 + viz L3, i.e. several new skills — correctly
+demonstrating the adjacency penalty rejecting an aspirational leap. That contrast (a 6-week
+bridge to an 83% role vs. a multi-skill leap to a 24% one) is the spec's "shortest viable
+bridge" thesis on screen.
+
+> Demo note: the system surfaces several strong, adjacent matches; the user opens the
+> **Supply Chain Analyst (Green Energy)** because the green economy is the headline growth
+> sector. We do not hand-pick a single "winner" — the ranking is whatever the transparent
+> scoring produces.
 
 ## Recommended bridge (for the hero role)
 
