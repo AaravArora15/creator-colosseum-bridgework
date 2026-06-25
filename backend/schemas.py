@@ -152,6 +152,12 @@ class ChatRequest(BaseModel):
     message: str
 
 
+class AccountUpdate(BaseModel):
+    name: Optional[str] = None
+    email: Optional[str] = None
+    location: Optional[str] = None
+
+
 class ProviderOut(BaseModel):
     id: str
     name: str

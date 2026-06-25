@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from . import agent, config, matching, roles as R, store
 from . import memory as mem
 from .schemas import (
+    AccountUpdate,
     ChatRequest,
     CreateSessionRequest,
     OutcomeEventIn,
@@ -193,6 +194,31 @@ def record_outcome(event: OutcomeEventIn) -> dict:
 @app.get("/api/workers/{worker_id}/outcomes")
 def list_outcomes(worker_id: str) -> list[dict]:
     return [e.model_dump() for e in store.get_outcomes(worker_id)]
+
+
+@app.delete("/api/outcomes")
+def delete_outcome(worker_id: str, role_id: str, state: str) -> dict:
+    return {"deleted": store.delete_outcome(worker_id, role_id, state)}
+
+
+# ---------- account / profile ----------
+@app.get("/api/workers/{worker_id}/account")
+def get_account(worker_id: str) -> dict:
+    acct = store.get_account(worker_id)
+    if not acct:
+        raise HTTPException(404, "Unknown worker — start a session first.")
+    acct["has_profile"] = store.get_profile(worker_id) is not None
+    return acct
+
+
+@app.post("/api/workers/{worker_id}/account")
+def update_account(worker_id: str, body: AccountUpdate) -> dict:
+    if not store.get_account(worker_id):
+        raise HTTPException(404, "Unknown worker — start a session first.")
+    acct = store.update_account(worker_id, body.name, body.email, body.location)
+    if body.name:  # keep the memory file header in step with the name
+        mem.ensure_memory(worker_id, body.name)
+    return acct
 
 
 # ---------- static SPA (mounted last so /api routes win) ----------

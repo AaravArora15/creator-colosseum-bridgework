@@ -9,40 +9,40 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo">⟶</span>
-      <div>
+      <span class="logo" aria-hidden="true">⟶</span>
+      <div class="brand-text">
         <h1>BridgeWork</h1>
         <p class="tagline">The shortest bridge from your experience to your next role.</p>
       </div>
     </div>
-    <div class="session">
-      <span id="session-badge" class="badge"></span>
-      <button id="start-over" class="linkish" title="Start a fresh worker session">Start over</button>
-    </div>
+    <button id="account-chip" class="account-chip" title="Your profile">
+      <span id="avatar" class="avatar">·</span>
+      <span id="account-name" class="account-name">Guest</span>
+    </button>
   </header>
 
   <nav class="tabs" id="tabs">
-    <button data-screen="chat" class="tab active">1 · Tell your story</button>
-    <button data-screen="skills" class="tab">2 · Your skills</button>
-    <button data-screen="roles" class="tab">3 · Roles for you</button>
-    <button data-screen="plan" class="tab">4 · Your plan</button>
-    <button data-screen="progress" class="tab">5 · Your progress</button>
+    <button data-screen="chat" class="tab active"><span class="step">1</span> Tell your story</button>
+    <button data-screen="skills" class="tab"><span class="step">2</span> Your skills</button>
+    <button data-screen="roles" class="tab"><span class="step">3</span> Roles for you</button>
+    <button data-screen="plan" class="tab"><span class="step">4</span> Your plan</button>
+    <button data-screen="progress" class="tab"><span class="step">5</span> Your progress</button>
   </nav>
 
   <main>
     <!-- 1. CHAT -->
     <section id="screen-chat" class="screen active">
       <div class="chat-layout">
-        <div class="chat-main">
+        <div class="chat-main panel">
           <div id="messages" class="messages"></div>
           <form id="chat-form" class="composer">
             <textarea id="chat-input" rows="2" placeholder="Tell me about the work you've done. Take your time…"></textarea>
-            <button type="submit" id="send-btn">Send</button>
+            <button type="submit" id="send-btn" class="btn">Send</button>
           </form>
           <p class="hint">Tip: describe what you did day to day — who or what you managed, what you were good at.</p>
         </div>
-        <aside class="skills-panel">
-          <h3>Skills I'm noticing <span id="skills-spin" class="spin" hidden>·updating</span></h3>
+        <aside class="skills-panel panel">
+          <h3>Skills I'm noticing <span id="skills-spin" class="spin" hidden>updating…</span></h3>
           <div id="live-skills" class="live-skills"><p class="muted">Your transferable skills will appear here as you talk.</p></div>
         </aside>
       </div>
@@ -72,13 +72,59 @@
     <!-- 5. PROGRESS -->
     <section id="screen-progress" class="screen">
       <h2>Your progress</h2>
-      <p class="lead">Success here means one thing: you getting hired.</p>
+      <p class="lead">Success here means one thing: you getting hired. Tap a stage to mark it — tap again to undo.</p>
       <div id="progress-body"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="screen-profile" class="screen">
+      <div class="profile-head">
+        <span id="profile-avatar" class="avatar avatar-lg">·</span>
+        <div>
+          <h2 id="profile-name">Your profile</h2>
+          <p class="muted" id="profile-sub"></p>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="panel">
+          <h3>Account details</h3>
+          <label>Full name<input id="f-name" type="text" placeholder="e.g. Raj Mehta" /></label>
+          <label>Email<input id="f-email" type="email" placeholder="you@example.com" /></label>
+          <label>Location<input id="f-location" type="text" placeholder="e.g. Manchester, UK" /></label>
+          <button id="save-account" class="btn">Save changes</button>
+          <p id="save-status" class="save-status"></p>
+          <dl class="meta-list">
+            <dt>Account ID</dt><dd id="m-id" class="mono"></dd>
+            <dt>Member since</dt><dd id="m-since"></dd>
+          </dl>
+        </div>
+
+        <div class="panel">
+          <h3>Your journey</h3>
+          <div id="journey-stats" class="stats"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Settings</h3>
+          <label class="toggle"><input type="checkbox" id="s-largetext" /> Larger text</label>
+          <label class="toggle"><input type="checkbox" id="s-notify" /> Email me about new role matches</label>
+          <p class="muted small">Preferences are saved to this browser.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Security &amp; account</h3>
+          <p class="muted small">Sign-in is a prototype — there's no password yet. Your work is tied to this browser via your Account ID.</p>
+          <button id="change-pw" class="btn ghost">Change password</button>
+          <button id="signout" class="btn danger">Sign out &amp; start fresh</button>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
-    BridgeWork · worker-first career transitions · <a href="https://github.com/AaravArora15/creator-colosseum-bridgework" target="_blank" rel="noopener">source</a>
+    BridgeWork · worker-first career transitions ·
+    <a href="https://github.com/AaravArora15/creator-colosseum-bridgework" target="_blank" rel="noopener">source</a>
   </footer>
 
   <script type="module" src="/js/app.js"></script>

@@ -34,6 +34,8 @@ def init_db(path: str | None = None) -> None:
         CREATE TABLE IF NOT EXISTS workers (
             worker_id TEXT PRIMARY KEY,
             name      TEXT,
+            email     TEXT,
+            location  TEXT,
             created_at TEXT
         );
         CREATE TABLE IF NOT EXISTS chat_history (
@@ -58,13 +60,13 @@ def init_db(path: str | None = None) -> None:
             provider_ids TEXT,
             created_at TEXT
         );
-        CREATE TABLE IF NOT EXISTS provider_outcomes (
-            provider_id TEXT PRIMARY KEY,
-            attempts    INTEGER DEFAULT 0,
-            placements  INTEGER DEFAULT 0
-        );
         """
     )
+    # Lightweight migration for DBs created before email/location existed.
+    cols = {r[1] for r in _conn.execute("PRAGMA table_info(workers)").fetchall()}
+    for col in ("email", "location"):
+        if col not in cols:
+            _conn.execute(f"ALTER TABLE workers ADD COLUMN {col} TEXT")
     _conn.commit()
 
 
@@ -96,6 +98,37 @@ def get_or_create_worker(worker_id: str | None, name: str | None) -> tuple[str, 
 def get_worker_name(worker_id: str) -> str:
     row = _db().execute("SELECT name FROM workers WHERE worker_id=?", (worker_id,)).fetchone()
     return row["name"] if row else ""
+
+
+def get_account(worker_id: str) -> dict:
+    row = _db().execute(
+        "SELECT worker_id, name, email, location, created_at FROM workers WHERE worker_id=?",
+        (worker_id,),
+    ).fetchone()
+    if not row:
+        return {}
+    return {
+        "worker_id": row["worker_id"],
+        "name": row["name"] or "",
+        "email": row["email"] or "",
+        "location": row["location"] or "",
+        "created_at": row["created_at"] or "",
+    }
+
+
+def update_account(worker_id: str, name=None, email=None, location=None) -> dict:
+    with _lock:
+        db = _db()
+        sets, vals = [], []
+        for col, val in (("name", name), ("email", email), ("location", location)):
+            if val is not None:
+                sets.append(f"{col}=?")
+                vals.append(val)
+        if sets:
+            vals.append(worker_id)
+            db.execute(f"UPDATE workers SET {', '.join(sets)} WHERE worker_id=?", vals)
+            db.commit()
+    return get_account(worker_id)
 
 
 # ---------- chat history ----------
@@ -151,30 +184,17 @@ def add_outcome(event: OutcomeEventIn) -> OutcomeEvent:
     with _lock:
         db = _db()
         ts = _now()
+        # One row per (worker, role, state): re-marking the same stage replaces it
+        # rather than stacking duplicates.
+        db.execute(
+            "DELETE FROM outcomes WHERE worker_id=? AND role_id=? AND state=?",
+            (event.worker_id, event.role_id, event.state),
+        )
         cur = db.execute(
             "INSERT INTO outcomes (worker_id, role_id, state, salary_offered, provider_ids, created_at)"
             " VALUES (?,?,?,?,?,?)",
             (event.worker_id, event.role_id, event.state, event.salary_offered, json.dumps(event.provider_ids), ts),
         )
-        # Feed the provider placement tally: a placement counts attempt + placement;
-        # a rejection counts an attempt only. Other states don't move the score.
-        if event.state in ("placed", "rejected"):
-            for pid in event.provider_ids:
-                db.execute(
-                    "INSERT INTO provider_outcomes (provider_id, attempts, placements) VALUES (?,0,0)"
-                    " ON CONFLICT(provider_id) DO NOTHING",
-                    (pid,),
-                )
-                if event.state == "placed":
-                    db.execute(
-                        "UPDATE provider_outcomes SET attempts=attempts+1, placements=placements+1 WHERE provider_id=?",
-                        (pid,),
-                    )
-                else:
-                    db.execute(
-                        "UPDATE provider_outcomes SET attempts=attempts+1 WHERE provider_id=?",
-                        (pid,),
-                    )
         db.commit()
         return OutcomeEvent(
             id=cur.lastrowid,
@@ -185,6 +205,19 @@ def add_outcome(event: OutcomeEventIn) -> OutcomeEvent:
             provider_ids=event.provider_ids,
             timestamp=ts,
         )
+
+
+def delete_outcome(worker_id: str, role_id: str, state: str) -> int:
+    """Un-mark a stage (toggle off). Provider scores recompute from the table, so
+    removing a 'placed' event reverts the provider's blended score automatically."""
+    with _lock:
+        db = _db()
+        cur = db.execute(
+            "DELETE FROM outcomes WHERE worker_id=? AND role_id=? AND state=?",
+            (worker_id, role_id, state),
+        )
+        db.commit()
+        return cur.rowcount
 
 
 def get_outcomes(worker_id: str) -> list[OutcomeEvent]:
@@ -208,18 +241,26 @@ def get_outcomes(worker_id: str) -> list[OutcomeEvent]:
 def effective_outcomes() -> dict[str, int]:
     """Blend seed and empirical placement rates: 0.7*seed + 0.3*empirical.
 
-    Keeps hand-seeded scores stable with few data points while visibly nudging when
-    a real outcome lands (the adaptive-improvement loop).
+    Recomputed from the outcomes table on every call so it always reflects the
+    current state (including un-toggled outcomes). A 'placed' event counts an
+    attempt + a placement; a 'rejected' event counts an attempt only.
     """
-    rows = _db().execute("SELECT provider_id, attempts, placements FROM provider_outcomes").fetchall()
-    tally = {r["provider_id"]: (r["attempts"], r["placements"]) for r in rows}
+    rows = _db().execute(
+        "SELECT state, provider_ids FROM outcomes WHERE state IN ('placed','rejected')"
+    ).fetchall()
+    tally: dict[str, list[int]] = {}
+    for r in rows:
+        for pid in json.loads(r["provider_ids"] or "[]"):
+            t = tally.setdefault(pid, [0, 0])
+            t[0] += 1
+            if r["state"] == "placed":
+                t[1] += 1
     out: dict[str, int] = {}
     for p in R.PROVIDERS:
         seed = p.get("seed_outcome_score", p.get("outcome_score", 0))
         attempts, placements = tally.get(p["id"], (0, 0))
         if attempts > 0:
-            empirical = 100 * placements / attempts
-            out[p["id"]] = round(0.7 * seed + 0.3 * empirical)
+            out[p["id"]] = round(0.7 * seed + 0.3 * (100 * placements / attempts))
         else:
             out[p["id"]] = seed
     return out

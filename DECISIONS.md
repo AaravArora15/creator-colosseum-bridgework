@@ -33,6 +33,23 @@ All numeric scoring (coverage, adjacency, gap, provider rank) is deterministic P
 **Consequences.** A role you 70% qualify for and can finish in ~3 months outranks a role
 you mostly qualify for but is a big leap. Weights are tunable; tracked here on change.
 
+## ADR-006 — UI refresh stays on vanilla JS (React considered, declined)
+**Context.** The first UI felt "blocky"; React was on the table as a possible fix.
+**Decision.** Blockiness is a CSS/design concern, not a framework one — vanilla JS and React
+render identical DOM + CSS. Refreshed the styling (softer cards, shadows, spacing,
+transitions, refined palette, avatar, segmented tabs) and **kept vanilla JS**.
+**Consequences.** Zero build step preserved → reliable clone-to-run. If the UI later grows
+many reusable interactive components, revisit React then; it would not have changed the look.
+
+## ADR-007 — Outcome model: idempotent, toggleable stages
+**Context.** Re-tapping a progress stage stacked duplicate events; users expected a toggle.
+**Decision.** `add_outcome` upserts (delete same key, then insert) so a stage is one row per
+`(worker, role, state)`; `delete_outcome` un-marks it; provider placement scores are
+**recomputed from the outcomes table** on every read, so untoggling a `placed` event reverts
+the provider's blended score automatically.
+**Consequences.** Stages are idempotent and toggleable; provider scores never drift out of
+sync with the current outcomes.
+
 ## ADR-005 — Claude API guardrails
 **Context.** `claude-opus-4-8` rejects several legacy params.
 **Decision.** Default model `claude-opus-4-8`; `thinking={"type":"adaptive"}` on reasoning

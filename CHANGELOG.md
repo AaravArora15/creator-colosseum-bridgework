@@ -31,3 +31,16 @@ A human-readable log of progress. Newest at the top.
   improvement loop working on screen.
 - Wrote the written Q&A submission (`docs/submission.md`) and the ~5-minute pitch script +
   slide outline (`docs/pitch.md`).
+- Added a **Profile** section (account details with editable name/email/location, journey
+  stats, browser-local settings, and a security/credentials area). Moved the Account ID into
+  the profile; the top bar now shows an avatar + name chip instead of the raw session code.
+- Account API: `GET`/`POST /api/workers/{id}/account` (+ `email`/`location` columns with a
+  lightweight migration).
+- **Progress tracker is now toggleable:** re-tapping a marked stage un-marks it
+  (`DELETE /api/outcomes`); stages are idempotent (one row per worker/role/state); provider
+  placement scores recompute from the outcomes table so untoggling reverts them. Verified
+  end-to-end (placed 87→91, untoggle → 87).
+- Fixed the confusing `Closes:` label → `Teaches:` in the plan view.
+- **Visual refresh (CSS only — no framework change):** softer cards, shadows, spacing, and
+  transitions, refined palette, avatars, segmented tabs. (See DECISIONS.md ADR-006 on why we
+  kept vanilla JS rather than moving to React — the blockiness was styling, not the stack.)

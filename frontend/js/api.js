@@ -17,6 +17,12 @@ export async function postJSON(path, body) {
   return r.json();
 }
 
+export async function delJSON(path) {
+  const r = await fetch(BASE + path, { method: "DELETE" });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+}
+
 // Stream a chat reply over SSE. Calls onDelta(text) for each chunk.
 export async function streamChat(workerId, message, { onDelta, onDone, onError }) {
   const r = await fetch(BASE + "/api/chat", {
