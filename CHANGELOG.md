@@ -20,3 +20,12 @@ A human-readable log of progress. Newest at the top.
   aspirational Energy Data Analyst correctly sinks to 24% (adjacency penalty).
 - Verified the API end-to-end in-process (health, session, dashboard, bridge, providers,
   outcomes). LLM features degrade gracefully when the Anthropic call is unavailable.
+- Built the vanilla-JS SPA frontend (5 screens: tell-your-story chat with streaming +
+  live "skills I'm noticing" panel, your-skills, roles-for-you dashboard, your-plan
+  bridge view, your-progress outcome tracker), served by FastAPI. Accessible style for
+  40-55 non-technical users (large type, plain language, navy/green/amber palette).
+- Added `README.md` (architecture, quickstart, criteria-mapping, real-vs-stubbed) and
+  `run.sh` (one-command launch).
+- Live-verified: uvicorn serves the SPA + API; the outcome feedback loop nudged a
+  provider's blended placement score 87 → 91 after a `placed` event — the adaptive-
+  improvement loop working on screen.

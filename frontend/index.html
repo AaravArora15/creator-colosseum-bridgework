@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BridgeWork — find your next role</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⟶</span>
+      <div>
+        <h1>BridgeWork</h1>
+        <p class="tagline">The shortest bridge from your experience to your next role.</p>
+      </div>
+    </div>
+    <div class="session">
+      <span id="session-badge" class="badge"></span>
+      <button id="start-over" class="linkish" title="Start a fresh worker session">Start over</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-screen="chat" class="tab active">1 · Tell your story</button>
+    <button data-screen="skills" class="tab">2 · Your skills</button>
+    <button data-screen="roles" class="tab">3 · Roles for you</button>
+    <button data-screen="plan" class="tab">4 · Your plan</button>
+    <button data-screen="progress" class="tab">5 · Your progress</button>
+  </nav>
+
+  <main>
+    <!-- 1. CHAT -->
+    <section id="screen-chat" class="screen active">
+      <div class="chat-layout">
+        <div class="chat-main">
+          <div id="messages" class="messages"></div>
+          <form id="chat-form" class="composer">
+            <textarea id="chat-input" rows="2" placeholder="Tell me about the work you've done. Take your time…"></textarea>
+            <button type="submit" id="send-btn">Send</button>
+          </form>
+          <p class="hint">Tip: describe what you did day to day — who or what you managed, what you were good at.</p>
+        </div>
+        <aside class="skills-panel">
+          <h3>Skills I'm noticing <span id="skills-spin" class="spin" hidden>·updating</span></h3>
+          <div id="live-skills" class="live-skills"><p class="muted">Your transferable skills will appear here as you talk.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. SKILLS -->
+    <section id="screen-skills" class="screen">
+      <h2>Your transferable skills</h2>
+      <p class="lead" id="skills-summary"></p>
+      <div id="skills-grid" class="grid"></div>
+      <p class="memory-note">These are saved to your private memory file and remembered next time you visit.</p>
+    </section>
+
+    <!-- 3. ROLES -->
+    <section id="screen-roles" class="screen">
+      <h2>Roles that fit you</h2>
+      <p class="lead">Adjacent, growing roles you're genuinely close to — ranked by how reachable they are.</p>
+      <div id="roles-list" class="roles"></div>
+    </section>
+
+    <!-- 4. PLAN -->
+    <section id="screen-plan" class="screen">
+      <h2 id="plan-title">Your plan</h2>
+      <div id="plan-body"><p class="muted">Open a role from “Roles for you” to see your bridge.</p></div>
+    </section>
+
+    <!-- 5. PROGRESS -->
+    <section id="screen-progress" class="screen">
+      <h2>Your progress</h2>
+      <p class="lead">Success here means one thing: you getting hired.</p>
+      <div id="progress-body"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    BridgeWork · worker-first career transitions · <a href="https://github.com/AaravArora15/creator-colosseum-bridgework" target="_blank" rel="noopener">source</a>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
