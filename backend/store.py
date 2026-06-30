@@ -12,6 +12,7 @@ import sqlite3
 import threading
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 
 from . import roles as R
 from .config import DB_PATH
@@ -27,7 +28,9 @@ def _now() -> str:
 
 def init_db(path: str | None = None) -> None:
     global _conn
-    _conn = sqlite3.connect(str(path) if path else DB_PATH, check_same_thread=False)
+    db_path = Path(path) if path else DB_PATH
+    db_path.parent.mkdir(parents=True, exist_ok=True)  # /tmp/... on serverless cold starts
+    _conn = sqlite3.connect(str(db_path), check_same_thread=False)
     _conn.row_factory = sqlite3.Row
     _conn.executescript(
         """

@@ -1,0 +1,18 @@
+# Keep the Vercel upload lean — exclude local-only / stateful / dev artifacts.
+# NOTE: do NOT ignore backend/, frontend/, or data/ — they are bundled via
+# vercel.json "includeFiles" and the app reads them at runtime.
+.venv/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+tests/
+migrate/
+docs/
+*.db
+memory/
+*.jpeg
+*.jpg
+*.png
+.DS_Store
+.env
+run.sh

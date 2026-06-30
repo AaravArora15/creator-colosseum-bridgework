@@ -19,3 +19,10 @@ bridgework.db
 .DS_Store
 .idea/
 .vscode/
+
+# Vercel CLI + local source artifacts (logo lives in frontend/assets/)
+.vercel/
+WhatsApp Image*.jpeg
+
+# Stale local duplicate of frontend/ (not part of the app)
+migrate/
