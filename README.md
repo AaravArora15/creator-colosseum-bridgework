@@ -2,7 +2,7 @@
 
 **The shortest bridge from your experience to your next role.**
 
-BridgeWork is an AI career-transition platform for mid-career workers (40–55) whose jobs
+BridgeWork is an AI career-transition platform for mid-career workers (25–55) whose jobs
 are being automated away. Instead of dropping them into a course catalogue, it starts with
 **them**: a conversation extracts the transferable skills hidden in their career story,
 matches them to *adjacent* growing roles, computes the **minimal skill gap**, and prescribes
@@ -48,7 +48,7 @@ completions or satisfaction scores.
         │  fetch + SSE
         ▼
  FastAPI (backend/main.py)
-   ├── agent.py     →  Claude (claude-opus-4-8): streaming chat, messages.parse extraction,
+   ├── agent.py     →  Groq (llama-3.3-70b-versatile): streaming chat, JSON-mode extraction,
    │                   adjacency notes, bridge rationale          [LLM extracts & narrates]
    ├── matching.py  →  deterministic scoring / gap / bridge       [Python scores & ranks]
    ├── memory.py    →  per-worker markdown memory (cross-session)
@@ -68,13 +68,13 @@ shown on screen as an audit trail — explainable, not a black box.
 ```bash
 git clone https://github.com/AaravArora15/creator-colosseum-bridgework
 cd creator-colosseum-bridgework
-cp .env.example .env          # add ANTHROPIC_API_KEY for the AI features
+cp .env.example .env          # add GROQ_API_KEY for the AI features
 ./run.sh                      # creates venv, installs deps, starts the server
 # open http://localhost:8000
 ```
 
 The deterministic engine (matching, gap, bridge, outcomes, the whole UI) runs **without** an
-API key. The AI chat and skill-extraction need `ANTHROPIC_API_KEY` (and credits on the account).
+API key. The AI chat and skill-extraction need `GROQ_API_KEY` (Groq has a free tier).
 
 ## The five-step model → the code
 
@@ -114,7 +114,7 @@ can finish in ~3 months beats one you mostly qualify for but is a big leap — t
 | **Effort & Work Ethic** | 40% | Incremental commit history; `DECISIONS.md` (ADR); `CHANGELOG.md`; curated datasets with provenance (`data/README.md`); 13 unit tests; docstrings; the evolving `CLAUDE.md` Decisions Log |
 | **Feasibility & Execution** | 25% | Clone-to-run in ~2 min; working AI + deterministic engine; honest "real vs stubbed"; a realistic 3-phase plan |
 | **Potential Impact** | 25% | 1.5–2M UK / 100M+ OECD displaced workers; a free-to-the-worker model; the human demo (Raj) |
-| **Communication & Clarity** | 10% | This README; the plain-language UI for non-technical 40–55 users; the demo script |
+| **Communication & Clarity** | 10% | This README; the plain-language UI for non-technical 25–55 users; the demo script |
 
 ## Demo
 
@@ -139,7 +139,7 @@ an outcome and watch the provider's score move.
 
 ## Tech
 
-Python · FastAPI · Pydantic v2 · SQLite · vanilla-JS SPA · Anthropic Claude (`claude-opus-4-8`).
+Python · FastAPI · Pydantic v2 · SQLite · vanilla-JS SPA · Groq (`llama-3.3-70b-versatile`).
 
 ## AI assistance
 

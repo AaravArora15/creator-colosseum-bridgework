@@ -56,3 +56,30 @@ sync with the current outcomes.
 calls; **never** send `temperature`/`top_p`/`top_k`/`budget_tokens`; structured outputs via
 `messages.parse(output_format=...)`; stream chat and run extraction as a separate call.
 **Consequences.** All Claude calls go through one helper so forbidden params can't slip in.
+
+## ADR-006 — Frontend stays vanilla JS (not React)
+**Context.** The UI looked flat/blocky and the question came up of whether that meant we
+should move to React. Investigation showed the blockiness was *styling*, not the stack.
+**Decision.** Keep the vanilla-JS SPA served directly by FastAPI; invest the effort in a
+real CSS/design-system overhaul instead (webfonts, ambient background, glass panels,
+connected stepper, conic score rings, skill meters, a bridge timeline). Two tiny `app.js`
+hooks were added (a `meter()` helper and a `--p` ring variable); no JS IDs/classes changed.
+**Consequences.** Preserves the logged "clone-to-run, no build step" advantage (`./run.sh`,
+port 8000 — no node/Vite, no `:5173`). Modern CSS reaches the target aesthetic without a
+framework, and a judge can still run the project with one command.
+
+## ADR-007 — LLM provider: Claude → Groq
+**Context.** A solo student build wants fast, low-cost (free-tier-friendly) inference;
+the founder directed a swap to Groq. Groq exposes an OpenAI-compatible API, not
+Anthropic's, so `messages.parse` / adaptive `thinking` have no direct equivalent.
+**Decision.** Use the official `groq` SDK (`GROQ_API_KEY`), default model
+`llama-3.3-70b-versatile`. Chat streams via `chat.completions.create(stream=True)`;
+structured extraction uses `response_format={"type":"json_object"}` with the target
+JSON schema injected into the system prompt, validated by Pydantic
+(`model_validate_json`). The `system` prompt becomes the first message; no `thinking` arg.
+`json_object` (not strict `json_schema`) is the portable choice — strict mode is limited
+to a few newer Groq models. Supersedes ADR-005.
+**Consequences.** One helper (`agent._parse_json`) centralises JSON-mode + validation, so
+the LLM-extracts / Python-scores split is preserved and the deterministic ranking is
+unchanged. Schemas were already flat (ADR/CLAUDE §5), so they round-trip cleanly. Trade-off:
+no token-level schema guarantee — we rely on json_object + Pydantic validation instead.

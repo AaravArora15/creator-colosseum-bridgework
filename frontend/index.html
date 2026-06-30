@@ -3,130 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BridgeWork — find your next role</title>
-  <link rel="stylesheet" href="/css/styles.css" />
+  <title>BridgeWork — your experience is a bridge, not a dead end</title>
+  <meta name="theme-color" content="#1a3a2e" />
+  <meta name="description" content="BridgeWork finds the shortest viable skill bridge from a displaced mid-career worker's existing strengths to an adjacent, growing role — in 3 to 6 months, not a degree." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' font-size='24'%3E%E2%9F%B6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/landing.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="logo" aria-hidden="true">⟶</span>
-      <div class="brand-text">
-        <h1>BridgeWork</h1>
-        <p class="tagline">The shortest bridge from your experience to your next role.</p>
-      </div>
-    </div>
-    <button id="account-chip" class="account-chip" title="Your profile">
-      <span id="avatar" class="avatar">·</span>
-      <span id="account-name" class="account-name">Guest</span>
-    </button>
-  </header>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <nav class="tabs" id="tabs">
-    <button data-screen="chat" class="tab active"><span class="step">1</span> Tell your story</button>
-    <button data-screen="skills" class="tab"><span class="step">2</span> Your skills</button>
-    <button data-screen="roles" class="tab"><span class="step">3</span> Roles for you</button>
-    <button data-screen="plan" class="tab"><span class="step">4</span> Your plan</button>
-    <button data-screen="progress" class="tab"><span class="step">5</span> Your progress</button>
+  <!-- NAV -->
+  <nav class="nav">
+    <a class="brand" href="/" title="BridgeWork — home">
+      <img class="brand-logo" src="/assets/logo.jpg" alt="BridgeWork" />
+    </a>
+    <div class="nav-actions">
+      <a class="nav-link hide-sm" href="#how">How it works</a>
+      <a class="nav-link hide-sm" href="#why">Why it matters</a>
+      <a class="nav-link hide-sm" href="https://github.com/AaravArora15/creator-colosseum-bridgework" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn small" href="/app">Try it →</a>
+    </div>
   </nav>
 
-  <main>
-    <!-- 1. CHAT -->
-    <section id="screen-chat" class="screen active">
-      <div class="chat-layout">
-        <div class="chat-main panel">
-          <div id="messages" class="messages"></div>
-          <form id="chat-form" class="composer">
-            <textarea id="chat-input" rows="2" placeholder="Tell me about the work you've done. Take your time…"></textarea>
-            <button type="submit" id="send-btn" class="btn">Send</button>
-          </form>
-          <p class="hint">Tip: describe what you did day to day — who or what you managed, what you were good at.</p>
+  <!-- HERO -->
+  <header class="wrap">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow fade-up"><span class="dot"></span> Bridging you back into the workforce</span>
+        <h1 class="fade-up">Your experience isn't behind you. <span class="accent">It's the bridge ahead.</span></h1>
+        <p class="sub fade-up">BridgeWork maps the shortest path from the skills a displaced mid-career worker already has to an adjacent, growing role the labour market actually needs — in 3 to 6 months, not another degree.</p>
+        <div class="hero-cta fade-up">
+          <a class="btn lg" href="/app">Try BridgeWork →</a>
+          <a class="btn ghost lg" href="#how">See how it works</a>
         </div>
-        <aside class="skills-panel panel">
-          <h3>Skills I'm noticing <span id="skills-spin" class="spin" hidden>updating…</span></h3>
-          <div id="live-skills" class="live-skills"><p class="muted">Your transferable skills will appear here as you talk.</p></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 2. SKILLS -->
-    <section id="screen-skills" class="screen">
-      <h2>Your transferable skills</h2>
-      <p class="lead" id="skills-summary"></p>
-      <div id="skills-grid" class="grid"></div>
-      <p class="memory-note">These are saved to your private memory file and remembered next time you visit.</p>
-    </section>
-
-    <!-- 3. ROLES -->
-    <section id="screen-roles" class="screen">
-      <h2>Roles that fit you</h2>
-      <p class="lead">Adjacent, growing roles you're genuinely close to — ranked by how reachable they are.</p>
-      <div id="roles-list" class="roles"></div>
-    </section>
-
-    <!-- 4. PLAN -->
-    <section id="screen-plan" class="screen">
-      <h2 id="plan-title">Your plan</h2>
-      <div id="plan-body"><p class="muted">Open a role from “Roles for you” to see your bridge.</p></div>
-    </section>
-
-    <!-- 5. PROGRESS -->
-    <section id="screen-progress" class="screen">
-      <h2>Your progress</h2>
-      <p class="lead">Success here means one thing: you getting hired. Tap a stage to mark it — tap again to undo.</p>
-      <div id="progress-body"></div>
-    </section>
-
-    <!-- PROFILE -->
-    <section id="screen-profile" class="screen">
-      <div class="profile-head">
-        <span id="profile-avatar" class="avatar avatar-lg">·</span>
-        <div>
-          <h2 id="profile-name">Your profile</h2>
-          <p class="muted" id="profile-sub"></p>
-        </div>
+        <p class="hero-note fade-up">Free · no account needed · tell your story and watch your skills appear.</p>
       </div>
 
-      <div class="profile-grid">
-        <div class="panel">
-          <h3>Account details</h3>
-          <label>Full name<input id="f-name" type="text" placeholder="e.g. Raj Mehta" /></label>
-          <label>Email<input id="f-email" type="email" placeholder="you@example.com" /></label>
-          <label>Location<input id="f-location" type="text" placeholder="e.g. Manchester, UK" /></label>
-          <button id="save-account" class="btn">Save changes</button>
-          <p id="save-status" class="save-status"></p>
-          <dl class="meta-list">
-            <dt>Account ID</dt><dd id="m-id" class="mono"></dd>
-            <dt>Member since</dt><dd id="m-since"></dd>
-          </dl>
+      <!-- hero art reuses the app's score-ring + bridge motif -->
+      <div class="hero-art" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-head">
+            <div>
+              <div class="mock-title">Production Planner</div>
+              <span class="mock-sector">advanced manufacturing</span>
+            </div>
+            <div class="ring" style="--p:84"><b>84<i>%</i></b></div>
+          </div>
+          <div class="mock-tags">
+            <span class="tag">Scheduling &amp; resourcing</span>
+            <span class="tag">Team management</span>
+            <span class="tag">Data literacy</span>
+            <span class="tag gap">+ Process optimisation</span>
+          </div>
         </div>
-
-        <div class="panel">
-          <h3>Your journey</h3>
-          <div id="journey-stats" class="stats"></div>
-        </div>
-
-        <div class="panel">
-          <h3>Settings</h3>
-          <label class="toggle"><input type="checkbox" id="s-largetext" /> Larger text</label>
-          <label class="toggle"><input type="checkbox" id="s-notify" /> Email me about new role matches</label>
-          <p class="muted small">Preferences are saved to this browser.</p>
-        </div>
-
-        <div class="panel">
-          <h3>Security &amp; account</h3>
-          <p class="muted small">Sign-in is a prototype — there's no password yet. Your work is tied to this browser via your Account ID.</p>
-          <button id="change-pw" class="btn ghost">Change password</button>
-          <button id="signout" class="btn danger">Sign out &amp; start fresh</button>
+        <div class="mock small">
+          <div class="mock-bridge">
+            <span class="step"></span><span class="step"></span><span class="step"></span><span class="step dim"></span>
+          </div>
+          <p class="mock-cap">Your bridge — 3 short modules, about 16 weeks. Role readiness 71% → 96%.</p>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section class="block">
+    <div class="wrap stats reveal">
+      <div class="stat"><div class="v">25–55</div><div class="k">the workers we build for</div></div>
+      <div class="stat"><div class="v">3–6 mo</div><div class="k">a realistic, finishable bridge</div></div>
+      <div class="stat"><div class="v">26</div><div class="k">transferable skills mapped</div></div>
+      <div class="stat"><div class="v">1</div><div class="k">metric that counts: did you get hired</div></div>
+    </div>
+  </section>
+
+  <!-- WHY / PROBLEM -->
+  <section class="block" id="why">
+    <div class="wrap">
+      <div class="problem reveal">
+        <h2>Mid-career workers get displaced, then told to start from zero.</h2>
+        <p class="lead">Automation and restructuring push experienced people out of work in their 40s and 50s. The advice they meet is a wall of course catalogues that assume nothing they've done counts. It's slow, expensive, and quietly says: <em>you're outdated.</em> They're not — their value just isn't being read correctly.</p>
+        <div class="problem-grid">
+          <div class="problem-card">
+            <div class="ic">🧭</div>
+            <h3>Catalogue-first is backwards</h3>
+            <p>Course platforms start from what they sell, not from what you already bring. You end up re-learning things you can already do.</p>
+          </div>
+          <div class="problem-card">
+            <div class="ic">🕰️</div>
+            <h3>Time and money they don't have</h3>
+            <p>A multi-year retrain is a luxury during a job search. The bridge has to fit alongside real life — and end with a paycheck.</p>
+          </div>
+          <div class="problem-card">
+            <div class="ic">🙈</div>
+            <h3>Invisible transferable skills</h3>
+            <p>Years of scheduling, leading, negotiating, and problem-solving rarely get named as the assets they are. So they get discounted.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">How it works</div>
+        <h2>Worker-first, in five honest steps</h2>
+        <p>We extract your transferable strengths first, then project outward to the roles you're genuinely close to — and show the maths the whole way.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step-card"><div class="step-num">1</div><h3>Tell your story</h3><p>Talk about the work you've done, day to day. No CV polish required.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>See your skills</h3><p>Your transferable skills surface live, each with the evidence behind it.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Roles for you</h3><p>Adjacent, growing roles ranked by how reachable they actually are.</p></div>
+        <div class="step-card"><div class="step-num">4</div><h3>Your bridge</h3><p>A 3–6 month plan of real modules that closes only what's missing.</p></div>
+        <div class="step-card"><div class="step-num">5</div><h3>Get hired</h3><p>Track your progress to placement — the one outcome that matters.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="block" id="mission">
+    <div class="wrap mission reveal">
+      <div class="section-head" style="margin-bottom:24px"><div class="kicker">Why we built it</div></div>
+      <h2>A career setback shouldn't erase a career's worth of skill.</h2>
+      <p>BridgeWork exists to make experience legible again. We measure success the only way that's fair to the people using it — <span class="pull">an employment outcome: a job, at a real salary, in a realistic time</span> — never course completions or satisfaction scores. The AI reads and narrates; transparent, reproducible scoring does the ranking, on screen, so you can trust the path it draws.</p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="block">
+    <div class="wrap">
+      <div class="cta-final reveal">
+        <h2>Find the shortest bridge to your next role.</h2>
+        <p>Start with a conversation. In a few minutes you'll see your skills, your best-fit roles, and a plan you could actually finish.</p>
+        <a class="btn lg" href="/app">Try BridgeWork — it's free →</a>
+      </div>
+    </div>
+  </section>
 
   <footer class="foot">
-    BridgeWork · worker-first career transitions ·
-    <a href="https://github.com/AaravArora15/creator-colosseum-bridgework" target="_blank" rel="noopener">source</a>
+    BridgeWork · Bridging you back into the workforce ·
+    <a href="https://github.com/AaravArora15/creator-colosseum-bridgework" target="_blank" rel="noopener">source on GitHub</a>
   </footer>
 
-  <script type="module" src="/js/app.js"></script>
+  <script>
+    // Reveal sections as they scroll into view (progressive enhancement).
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
 </body>
 </html>

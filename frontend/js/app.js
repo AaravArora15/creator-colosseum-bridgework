@@ -7,6 +7,23 @@ let account = { name: "", email: "", location: "", created_at: "" };
 let currentRole = null; // {role_id, title, provider_ids}
 
 const $ = (id) => document.getElementById(id);
+const meter = (lvl) =>
+  `<div class="meter">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= lvl ? "on" : ""}"></i>`).join("")}</div>`;
+// Readable skill name: prefer the taxonomy label; otherwise humanize a raw
+// skill_id like "ops.process_optimization" → "Process optimization".
+const skillName = (s) => {
+  if (s.label && !s.label.includes(".") && !s.label.includes("_")) return s.label;
+  const tail = (s.skill_id || s.label || "").split(".").pop().replace(/_/g, " ").trim();
+  return tail ? tail.charAt(0).toUpperCase() + tail.slice(1) : (s.label || s.skill_id);
+};
+// Readable role title: prefer the real title we've seen; otherwise humanize a raw
+// role_id like "role.green.energy_data_analyst" → "Energy Data Analyst".
+const roleTitles = {};
+const prettyRole = (roleId) => {
+  if (roleTitles[roleId]) return roleTitles[roleId];
+  const tail = (roleId || "").split(".").pop().replace(/_/g, " ").trim();
+  return tail ? tail.replace(/\b\w/g, (c) => c.toUpperCase()) : roleId;
+};
 const initials = (name) => {
   if (!name || !name.trim()) return "·";
   const p = name.trim().split(/\s+/);
@@ -30,13 +47,72 @@ async function boot() {
   account = await getJSON(`/api/workers/${workerId}/account`);
   setAccountChip();
 
-  if (res.resumed) {
-    addMessage("assistant", `Welcome back${account.name ? ", " + account.name.split(" ")[0] : ""} — I still have everything from last time. Want to pick up where we left off?`);
+  // Only skip the chooser when there's real prior work to resume; a brand-new or
+  // empty (resumed-but-no-profile) session always lands on the options.
+  if (res.resumed && res.has_profile) {
+    startThread({ greeting: `Welcome back${account.name ? ", " + account.name.split(" ")[0] : ""} — I still have everything from last time. Want to pick up where we left off?` });
     refreshSkillsPanel();
   } else {
-    addMessage("assistant", "Hi — I'm here to help you find your next role. Tell me about the work you've done. Take your time.");
+    showChooser();
   }
 }
+
+// ---------- story start: pick a demo worker or tell your own ----------
+function showChooser() {
+  $("story-start").hidden = false;
+  $("chat-thread").hidden = true;
+  loadPersonas();
+}
+
+function startThread({ greeting, guide = false } = {}) {
+  $("story-start").hidden = true;
+  $("chat-thread").hidden = false;
+  $("story-guide").hidden = !guide;
+  if (greeting) addMessage("assistant", greeting);
+}
+
+async function loadPersonas() {
+  const host = $("persona-cards");
+  try {
+    const people = await getJSON("/api/personas");
+    host.innerHTML = people
+      .map(
+        (p, i) => `
+      <button class="persona-card" data-i="${i}">
+        <div class="persona-top">
+          <span class="persona-avatar">${initials(p.name)}</span>
+          <div class="persona-id">
+            <strong>${p.name}<span class="persona-age">, ${p.age}</span></strong>
+            <span class="persona-role">${p.former_role}</span>
+          </div>
+        </div>
+        <span class="persona-sector">${p.sector_label}</span>
+        <p class="persona-head">${p.headline}</p>
+        <p class="persona-blurb">${p.blurb}</p>
+        <span class="persona-go">Walk through ${p.name.split(" ")[0]}'s path →</span>
+      </button>`
+      )
+      .join("");
+    host.querySelectorAll("button[data-i]").forEach((b) => {
+      b.onclick = () => pickPersona(people[Number(b.dataset.i)]);
+    });
+  } catch (err) {
+    host.innerHTML = `<p class="muted">Couldn't load demo workers (${err.message}). You can still tell your own story below.</p>`;
+  }
+}
+
+function pickPersona(p) {
+  startThread({ greeting: `Stepping into ${p.name.split(" ")[0]}'s shoes — here's the story BridgeWork hears.` });
+  submitMessage(p.story);
+}
+
+$("pick-own").onclick = () => {
+  startThread({
+    greeting: "Tell me about the work you've done — take your time. The checklist by the box shows what's useful to include.",
+    guide: true,
+  });
+  $("chat-input").focus();
+};
 
 // ---------- navigation ----------
 document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => show(t.dataset.screen)));
@@ -63,12 +139,11 @@ function addMessage(who, text) {
   return wrap.querySelector(".bubble");
 }
 
-$("chat-form").onsubmit = async (e) => {
-  e.preventDefault();
-  const input = $("chat-input");
-  const text = input.value.trim();
+// Shared by the composer and the demo-persona picker, so a demo worker walks the
+// exact same live path a real worker does (no faked transcripts).
+async function submitMessage(text) {
+  text = (text || "").trim();
   if (!text) return;
-  input.value = "";
   addMessage("user", text);
   const bubble = addMessage("assistant", "");
   $("send-btn").disabled = true;
@@ -80,6 +155,15 @@ $("chat-form").onsubmit = async (e) => {
   });
   $("send-btn").disabled = false;
   if (acc) refreshSkillsPanel(); // watch skills appear live
+}
+
+$("chat-form").onsubmit = (e) => {
+  e.preventDefault();
+  const input = $("chat-input");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  submitMessage(text);
 };
 
 async function refreshSkillsPanel() {
@@ -101,7 +185,7 @@ function renderLiveSkills(skills) {
   }
   $("live-skills").innerHTML = skills
     .sort((a, b) => b.level - a.level)
-    .map((s) => `<span class="chip">${s.skill_id} · level ${s.level}/5<small>${s.evidence || ""}</small></span>`)
+    .map((s) => `<span class="chip">${skillName(s)} · level ${s.level}/5<small>${s.evidence || ""}</small></span>`)
     .join("");
 }
 
@@ -112,7 +196,7 @@ async function renderSkills() {
   $("skills-grid").innerHTML =
     (p.skills || [])
       .sort((a, b) => b.level - a.level)
-      .map((s) => `<div class="card"><h4>${s.skill_id}</h4><div class="level">Level ${s.level} / 5</div><div class="evidence">${s.evidence || ""}</div></div>`)
+      .map((s) => `<div class="card"><h4>${skillName(s)}</h4><div class="level">Level ${s.level} / 5</div>${meter(s.level)}<div class="evidence">${s.evidence || ""}</div></div>`)
       .join("") || `<p class="muted">No skills yet.</p>`;
 }
 
@@ -123,6 +207,7 @@ async function renderRoles() {
     $("roles-list").innerHTML = `<p class="muted">Tell your story first, then update your skills — your matched roles will appear here.</p>`;
     return;
   }
+  data.matches.forEach((m) => { roleTitles[m.role_id] = m.title; });
   $("roles-list").innerHTML = data.matches
     .map((m) => {
       const have = m.matched_skills.map((s) => `<span class="tag">${s.label}</span>`).join("");
@@ -131,7 +216,7 @@ async function renderRoles() {
       return `<div class="role-card">
         <div class="role-head">
           <div><h3>${m.title}</h3><span class="sector">${m.sector.replace(/_/g, " ")}</span></div>
-          <div class="match"><span class="num">${m.match_percent}%</span><span class="lbl">match</span></div>
+          <div class="match"><div class="ring" style="--p:${m.match_percent}"><span class="num">${m.match_percent}<i>%</i></span></div><span class="lbl">match</span></div>
         </div>
         ${note}
         <div class="why"><strong>Why this fits you:</strong><br>${have}</div>
@@ -147,6 +232,7 @@ async function renderRoles() {
 
 // ---------- 4. plan (skill gap + bridge) ----------
 async function renderPlan(roleId, title) {
+  roleTitles[roleId] = title;
   $("plan-title").textContent = `Your plan — ${title}`;
   $("plan-body").innerHTML = `<p class="muted">Building your bridge…</p>`;
   const plan = await getJSON(`/api/workers/${workerId}/roles/${roleId}/bridge`);
@@ -187,7 +273,7 @@ async function renderProgress() {
   const events = await getJSON(`/api/workers/${workerId}/outcomes`);
   if (!currentRole && events.length) {
     const last = events[events.length - 1];
-    currentRole = { role_id: last.role_id, title: last.role_id, provider_ids: last.provider_ids };
+    currentRole = { role_id: last.role_id, title: prettyRole(last.role_id), provider_ids: last.provider_ids };
   }
   if (!currentRole) {
     $("progress-body").innerHTML = `<p class="muted">Pick a role and start a plan to track your progress here.</p>`;
@@ -199,7 +285,7 @@ async function renderProgress() {
   const list = events
     .slice()
     .reverse()
-    .map((e) => `<div class="event">${label(e.state)} — ${e.role_id}${e.salary_offered ? ` · £${e.salary_offered.toLocaleString()}` : ""}</div>`)
+    .map((e) => `<div class="event">${label(e.state)} — ${prettyRole(e.role_id)}${e.salary_offered ? ` · £${e.salary_offered.toLocaleString()}` : ""}</div>`)
     .join("");
   $("progress-body").innerHTML = `
     <p>Tracking: <strong>${currentRole.title}</strong></p>

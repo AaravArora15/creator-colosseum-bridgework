@@ -10,7 +10,7 @@ fi
 ./.venv/bin/pip install -q -r requirements.txt
 
 if [ ! -f .env ]; then
-  echo "No .env found — copy .env.example to .env and add your ANTHROPIC_API_KEY"
+  echo "No .env found — copy .env.example to .env and add your GROQ_API_KEY"
   echo "(the app still runs without it; the AI chat/skill-extraction features need a key + credits)"
 fi
 

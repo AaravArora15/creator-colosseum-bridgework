@@ -18,6 +18,7 @@ def _load(name: str) -> dict:
 _taxonomy = _load("taxonomy.json")
 _roles_doc = _load("roles.json")
 _providers_doc = _load("providers.json")
+_personas_doc = _load("personas.json")
 
 TAXONOMY_VERSION: int = _taxonomy.get("version", 0)
 SKILLS: dict[str, dict] = {s["skill_id"]: s for s in _taxonomy["skills"]}
@@ -28,6 +29,8 @@ ROLES_BY_ID: dict[str, dict] = {r["id"]: r for r in ROLES}
 
 PROVIDERS: list[dict] = _providers_doc["providers"]
 PROVIDERS_BY_ID: dict[str, dict] = {p["id"]: p for p in PROVIDERS}
+
+PERSONAS: list[dict] = _personas_doc["personas"]
 
 # module_id -> (provider, module)
 MODULE_INDEX: dict[str, tuple[dict, dict]] = {}
@@ -56,9 +59,21 @@ def _validate() -> None:
 _validate()
 
 
+def _humanize(skill_id: str) -> str:
+    """Turn a raw skill_id like 'ops.process_optimization' into a readable
+    'Process optimization' — used as a graceful fallback when the LLM emits a
+    skill_id that isn't in the taxonomy, so the UI never shows dotted code."""
+    tail = skill_id.split(".")[-1].replace("_", " ").strip()
+    return tail[:1].upper() + tail[1:] if tail else skill_id
+
+
 def label_for(skill_id: str) -> str:
     s = SKILLS.get(skill_id)
-    return s["label"] if s else skill_id
+    return s["label"] if s else _humanize(skill_id)
+
+
+def get_personas() -> list[dict]:
+    return PERSONAS
 
 
 def get_roles() -> list[dict]:

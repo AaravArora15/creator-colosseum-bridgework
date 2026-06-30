@@ -2,7 +2,7 @@
 
 Deterministic endpoints (matches, bridge, providers, outcomes) work without an API
 key; the LLM-backed ones (chat, profile refresh, adjacency notes, rationale) require
-ANTHROPIC_API_KEY and degrade gracefully when it's missing.
+GROQ_API_KEY and degrade gracefully when it's missing.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import json
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import agent, config, matching, roles as R, store
@@ -41,6 +41,16 @@ def _startup() -> None:
     store.init_db()
 
 
+@app.middleware("http")
+async def _no_cache_spa(request, call_next):
+    """Serve the SPA assets (html/js/css) with no-cache so a redirect from the
+    landing page never lands on a stale, previously-cached build of the app."""
+    resp = await call_next(request)
+    if not request.url.path.startswith("/api"):
+        resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    return resp
+
+
 def _sse(obj: dict) -> str:
     return f"data: {json.dumps(obj)}\n\n"
 
@@ -55,6 +65,14 @@ def health() -> dict:
         "roles": len(R.ROLES),
         "providers": len(R.PROVIDERS),
     }
+
+
+# ---------- demo personas ----------
+@app.get("/api/personas")
+def personas() -> list[dict]:
+    """Demo workers for the 'Tell your story' chooser. Each carries the `story`
+    text that gets sent into the chat — the same path a real worker takes."""
+    return R.get_personas()
 
 
 # ---------- session ----------
@@ -79,7 +97,7 @@ def chat(req: ChatRequest):
 
     def gen():
         if not config.has_api_key():
-            yield _sse({"error": "ANTHROPIC_API_KEY not set — add it to .env to enable chat."})
+            yield _sse({"error": "GROQ_API_KEY not set — add it to .env to enable chat."})
             return
         chunks: list[str] = []
         try:
@@ -99,21 +117,28 @@ def chat(req: ChatRequest):
 
 
 # ---------- profile ----------
+def _with_labels(profile: SkillsProfile) -> SkillsProfile:
+    """Fill each skill's human-readable taxonomy label for display."""
+    for s in profile.skills:
+        s.label = R.label_for(s.skill_id)
+    return profile
+
+
 @app.post("/api/workers/{worker_id}/profile/refresh", response_model=SkillsProfile)
 def refresh_profile(worker_id: str) -> SkillsProfile:
     if not config.has_api_key():
-        raise HTTPException(503, "ANTHROPIC_API_KEY not set — cannot extract skills.")
+        raise HTTPException(503, "GROQ_API_KEY not set — cannot extract skills.")
     if not store.get_story_text(worker_id).strip():
         raise HTTPException(400, "No story yet — chat first so there's something to extract.")
     profile = agent.extract_profile(worker_id)
     store.save_profile(profile)
     mem.update_skills(worker_id, profile)
-    return profile
+    return _with_labels(profile)
 
 
 @app.get("/api/workers/{worker_id}/profile", response_model=SkillsProfile)
 def get_profile(worker_id: str) -> SkillsProfile:
-    return store.get_profile(worker_id) or SkillsProfile(worker_id=worker_id)
+    return _with_labels(store.get_profile(worker_id) or SkillsProfile(worker_id=worker_id))
 
 
 # ---------- dashboard / matches ----------
@@ -222,5 +247,11 @@ def update_account(worker_id: str, body: AccountUpdate) -> dict:
 
 
 # ---------- static SPA (mounted last so /api routes win) ----------
+# "/" serves the marketing landing page (frontend/index.html); the app lives at "/app".
+@app.get("/app")
+def app_spa() -> FileResponse:
+    return FileResponse(config.FRONTEND_DIR / "app.html")
+
+
 if config.FRONTEND_DIR.exists():
     app.mount("/", StaticFiles(directory=str(config.FRONTEND_DIR), html=True), name="spa")

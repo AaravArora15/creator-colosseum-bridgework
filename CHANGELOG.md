@@ -2,6 +2,23 @@
 
 A human-readable log of progress. Newest at the top.
 
+## 2026-06-30
+- **Added a marketing landing page** at `/` (product story, why-it-matters, the 5-step
+  flow, mission, CTAs). The app moved to `/app` (new `GET /app` route → `frontend/app.html`;
+  former `index.html` renamed). "Try it" buttons link straight into the app. Self-contained
+  `frontend/css/landing.css` reusing the app's design language; scroll-reveal via
+  IntersectionObserver. No build step.
+- **Visual overhaul (still vanilla JS — no build step):** added a Sora/Inter webfont pair,
+  an ambient aurora background, glass panels, a connected stepper, conic role-match score
+  rings, skill-level meters, and a vertical bridge timeline. Two small `app.js` hooks
+  (`meter()`, a `--p` ring var); all JS IDs/classes preserved. (See DECISIONS.md ADR-006.)
+- **Swapped the LLM provider Claude → Groq** (DECISIONS.md ADR-007). Now the `groq` SDK
+  (`GROQ_API_KEY`), default model `llama-3.3-70b-versatile`, OpenAI-compatible
+  `chat.completions`. Structured extraction moved to `response_format=json_object` +
+  Pydantic validation (`agent._parse_json`); adaptive `thinking` dropped; `system` is the
+  first message. Trimmed `CHAT_MAX_TOKENS` 16000 → 2048 to stay under Groq's free-tier
+  rate limit. Verified end-to-end: streaming chat, JSON extraction, and all 13 tests pass.
+
 ## 2026-06-25
 - Created public GitHub repo `creator-colosseum-bridgework` from the concept spec.
 - Wrote `CLAUDE.md` — competition rules + judging criteria, architecture conventions,
@@ -23,7 +40,7 @@ A human-readable log of progress. Newest at the top.
 - Built the vanilla-JS SPA frontend (5 screens: tell-your-story chat with streaming +
   live "skills I'm noticing" panel, your-skills, roles-for-you dashboard, your-plan
   bridge view, your-progress outcome tracker), served by FastAPI. Accessible style for
-  40-55 non-technical users (large type, plain language, navy/green/amber palette).
+  25-55 non-technical users (large type, plain language, navy/green/amber palette).
 - Added `README.md` (architecture, quickstart, criteria-mapping, real-vs-stubbed) and
   `run.sh` (one-command launch).
 - Live-verified: uvicorn serves the SPA + API; the outcome feedback loop nudged a

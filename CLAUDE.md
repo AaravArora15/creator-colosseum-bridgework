@@ -43,7 +43,7 @@ Entry: **Creator Colosseum Startup Competition** (global, online, free).
 ## 2. Product North Star
 
 BridgeWork finds the **shortest viable skill bridge** between where a displaced
-mid-career worker (40–55) stands today and an adjacent, growing role the labour market
+mid-career worker (25–55) stands today and an adjacent, growing role the labour market
 needs them in. The logic runs **worker-first** (extract their transferable skills, then
 project outward to roles) — the opposite of course-catalogue platforms. The single
 metric of success is **employment outcome** (got a job, at what salary, in how long) —
@@ -56,17 +56,22 @@ never course completions or satisfaction scores.
 - **Stack:** Python + FastAPI backend; vanilla-JS SPA served by FastAPI; SQLite +
   per-worker markdown memory.
 - **Pydantic v2** everywhere for API models and LLM structured outputs.
-- **Claude API (authoritative — follow exactly):**
-  - Official `anthropic` Python SDK; `anthropic.Anthropic()` reads `ANTHROPIC_API_KEY`.
-  - Model: **`claude-opus-4-8`** by default. (`claude-haiku-4-5` is an allowed cost lever
-    for the structured-extraction pass — if used, log it in §6 / DECISIONS.md.)
-  - Reasoning calls use `thinking={"type": "adaptive"}`.
-  - **NEVER** pass `temperature`, `top_p`, `top_k`, or `budget_tokens` (400 on opus-4-8).
-  - Structured outputs via `client.messages.parse(..., output_format=PydanticModel)` →
-    `response.parsed_output`. Keep LLM schemas flat (no `minLength`/`minimum`/recursion);
-    enforce numeric ranges in the prompt + a Python clamp.
-  - Chat via `client.messages.stream(...)`; never parse JSON out of the token stream —
-    run extraction as a **separate** call after the turn.
+- **LLM API — Groq (authoritative — follow exactly):**
+  - Official `groq` Python SDK; `groq.Groq()` reads `GROQ_API_KEY`. OpenAI-compatible
+    surface (`client.chat.completions.create(...)`).
+  - Model: **`llama-3.3-70b-versatile`** by default for both chat and extraction
+    (override via `BRIDGEWORK_CHAT_MODEL` / `BRIDGEWORK_EXTRACT_MODEL`). If you switch to
+    a cheaper/faster model for the extraction pass, log it in §6 / DECISIONS.md.
+  - Structured outputs via `response_format={"type": "json_object"}` + a JSON-schema hint
+    in the system prompt, validated with `PydanticModel.model_validate_json(...)` (see
+    `agent._parse_json`). Keep LLM schemas flat (no recursion); enforce numeric ranges in
+    the prompt + a Python clamp. Groq strict `json_schema` mode is only on a few newer
+    models, so `json_object` is the portable default.
+  - The `system` prompt is passed as the first `{"role": "system"}` message (no separate
+    `system=` arg). No Anthropic-style `thinking`/adaptive param exists — omitted.
+  - Chat via `chat.completions.create(..., stream=True)`, reading
+    `chunk.choices[0].delta.content`; never parse JSON out of the token stream — run
+    extraction as a **separate** non-streaming call after the turn.
 - **Division of labour:** the **LLM extracts & narrates**; **Python scores & ranks**
   (deterministic, reproducible, rendered on screen as an audit trail).
 - **Session-end harvest:** when a working session produces durable project learnings,
@@ -132,6 +137,45 @@ bump the version in BOTH this section and the JSON, and append a §6 entry.
   provider's blended placement score 87 → 91 (0.7·seed + 0.3·empirical), as designed.
 - 2026-06-25 — Drafted the submission Q&A (`docs/submission.md`) and the pitch script +
   slide outline (`docs/pitch.md`).
+- 2026-06-30 — Frontend visual overhaul (still vanilla, no build step): added a webfont
+  pair (Sora/Inter), an ambient aurora background, glass panels, a connected stepper,
+  conic role-match score rings, skill-level meters, and a vertical bridge timeline. Pure
+  CSS + 2 tiny `app.js` hooks (`meter()`, a `--p` ring var); all JS IDs/classes preserved.
+- 2026-06-30 — **Provider swap: Claude → Groq** (per founder direction). Now the official
+  `groq` SDK (`GROQ_API_KEY`), default model `llama-3.3-70b-versatile`, OpenAI-compatible
+  `chat.completions`. Structured extraction moved from `messages.parse(output_format=…)`
+  to `response_format={"type":"json_object"}` + `model_validate_json` (helper
+  `agent._parse_json`); adaptive `thinking` dropped (no Groq equivalent); `system` is now
+  the first message. Rationale: faster + free-tier-friendly inference for a solo student
+  build. The LLM-extracts / Python-scores division of labour is unchanged, so the
+  deterministic ranking is unaffected. Supersedes the Claude convention in §3 and ADR-005.
+- 2026-06-30 — New data contract `data/personas.json` (`{version, personas:[{id, name,
+  age, former_role, sector_label, headline, blurb, story}]}`), served at `GET /api/personas`.
+  Replaced the open-ended chat start with a "Tell your story" chooser: 3 demo workers (Raj
+  / logistics→manufacturing+green, Susan / healthcare admin→healthcare-ops, Denise /
+  facilities→digital-infra) plus a "Tell your own story" path that shows a what-to-include
+  checklist to remove prompt ambiguity. Personas span different people + all four sectors
+  on purpose, to demonstrate the engine has **no persona bias** — picking a demo sends its
+  `story` through the *same* live extraction path a real worker takes (no faked
+  transcripts). New expected-output docs `data/personas/{susan_whitfield,denise_okafor}.md`;
+  top roles verified on the deterministic engine (Susan → Patient Services Coordinator 100%
+  / Healthcare Ops Admin 90%; Denise → Data Center Ops Technician 90%). `label_for` now
+  humanizes any off-taxonomy `skill_id` for display, and the progress tab shows readable
+  role titles instead of raw `role_id`s.
+- 2026-06-30 — Widened the target audience from **40–55 → 25–55** (per founder direction)
+  across all copy (§2 North Star, landing stat, prompts, README, specs, submission). Brings
+  in younger displaced/automation-hit workers; the engine/datasets are age-agnostic so no
+  scoring change. NOTE: "mid-career" phrasing is now loose at the 25 end — left as-is for
+  now; revisit the framing wording if the founder wants.
+- 2026-06-30 — **Vercel deploy-ready** (no build step): single ASGI function. Added
+  `api/index.py` (re-exports `backend.main:app`, puts repo root on `sys.path`), `vercel.json`
+  (routes `/(.*)` → the function; `includeFiles` bundles `backend/**`, `frontend/**`,
+  `data/**`), `.vercelignore`, and `DEPLOY.md`. `config.py` now routes stateful files (SQLite
+  DB + per-worker memory) to a writable `_STATE_DIR` — `/tmp/bridgework` when `VERCEL` is set,
+  else `BASE_DIR` (local unchanged); override via `BRIDGEWORK_STATE_DIR`. `store.init_db`
+  mkdir's the DB parent for serverless cold starts. Caveats documented: `/tmp` is ephemeral
+  (demo-scoped state) and SSE may buffer on serverless — both acceptable for the demo, with
+  durable-DB / long-lived-host paths noted in `DEPLOY.md`.
 
 ---
 

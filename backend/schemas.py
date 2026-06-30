@@ -1,8 +1,8 @@
 """Pydantic models: LLM structured outputs, core domain objects, and API I/O.
 
-LLM-output models are kept flat (no recursion) so they work with
-`client.messages.parse(output_format=...)`. Numeric ranges (e.g. levels 1-5) are
-validated client-side by the SDK and reinforced in the prompt.
+LLM-output models are kept flat (no recursion) so they round-trip reliably through Groq
+JSON mode (`response_format={"type": "json_object"}`) and validate with Pydantic. Numeric
+ranges (e.g. levels 1-5) are validated by Pydantic here and reinforced in the prompt.
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ class WorkerSkill(BaseModel):
     skill_id: str
     level: int = Field(ge=1, le=5)
     evidence: str = ""
+    label: str = ""  # human-readable taxonomy label; filled by the API at serve time
 
 
 class ExtractedProfile(BaseModel):

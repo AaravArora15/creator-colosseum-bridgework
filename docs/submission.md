@@ -20,7 +20,7 @@ training that's missing.
 
 Automation, AI, and the green-energy transition are destroying routine jobs while creating
 new ones — but the people being displaced are not the people being hired. The hardest hit
-are mid-career workers aged 40–55: logistics managers, factory supervisors, administrative
+are mid-career workers aged 25–55: logistics managers, factory supervisors, administrative
 coordinators, bank tellers. In the UK alone, over **1.5 million** routine jobs face high
 automation risk this decade, the majority held by this age group.
 
@@ -80,7 +80,7 @@ job, at what salary, in how long* — and every design decision flows from that.
 
 **Q5 — Who are your users, and how big is the market?**
 
-Primary users: mid-career workers aged 40–55 in routine roles facing automation — an
+Primary users: mid-career workers aged 25–55 in routine roles facing automation — an
 estimated **1.5–2 million in the UK** over the next decade, and **over 100 million across
 OECD economies**. The product is designed for them specifically: plain language, large text,
 no jargon, and a tone that respects 20+ years of experience.

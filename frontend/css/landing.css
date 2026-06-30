@@ -1,0 +1,258 @@
+/* ============================================================================
+   BridgeWork — landing page. Navy "BridgeWork" identity from the logo:
+   cool paper bg, deep navy/slate ink, steel-blue accent; Newsreader + Hanken Grotesk.
+   All class/ID hooks preserved.
+   ========================================================================== */
+
+:root {
+  --bg:        #eef1f7;
+  --bg-2:      #e3e8f2;
+  --ink:       #1e2a44;
+  --ink-soft:  #2c3a5c;
+  --muted:     #5c6781;
+  --faint:     #99a1b6;
+  --line:      rgba(30, 42, 68, 0.12);
+  --line-2:    rgba(30, 42, 68, 0.20);
+
+  --forest:    #1e2a44;
+  --forest-2:  #33477a;
+
+  --green:      #33477a;
+  --green-2:    #33477a;
+  --green-soft: rgba(51, 71, 122, 0.10);
+  --green-deep: #243358;
+
+  --accent:      #3c5fa6;
+  --accent-2:    #314f8c;
+  --accent-soft: rgba(60, 95, 166, 0.12);
+  --amber:       #3c5fa6;
+
+  --radius:    20px;
+  --radius-sm: 14px;
+
+  --shadow:    0 2px 8px -4px rgba(30, 42, 68, 0.14), 0 18px 44px -28px rgba(30, 42, 68, 0.38);
+  --shadow-lg: 0 4px 14px -8px rgba(30, 42, 68, 0.18), 0 40px 90px -50px rgba(30, 42, 68, 0.55);
+
+  --ease: 200ms cubic-bezier(0.34, 0.02, 0.2, 1);
+  --spring: 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 18px; }
+body {
+  margin: 0;
+  font-family: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  line-height: 1.08;
+  margin: 0;
+}
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--forest); color: var(--bg); }
+
+/* ---------- background (aurora neutralised to flat warm paper) ---------- */
+.aurora { position: fixed; inset: 0; z-index: -1; background: var(--bg); }
+.aurora span { display: none; }
+
+/* ---------- shell ---------- */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 26px; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 26px; max-width: 1120px; margin: 0 auto;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(1.2) blur(8px);
+}
+.nav .brand {
+  display: flex; align-items: center; gap: 11px;
+  font-family: "Newsreader", serif; font-weight: 600; font-size: 1.4rem; letter-spacing: -0.01em;
+}
+.nav .logo {
+  display: grid; place-items: center; width: 30px; height: 30px;
+  background: none; box-shadow: none; color: inherit;
+}
+.nav .logo svg { display: block; }
+.nav-actions { display: flex; align-items: center; gap: 24px; }
+.nav-link { color: var(--ink); opacity: 0.78; font-weight: 500; font-size: 0.95rem; transition: opacity var(--ease); }
+.nav-link:hover { opacity: 1; }
+
+/* ---------- buttons ---------- */
+.btn {
+  position: relative; display: inline-flex; align-items: center; gap: 9px;
+  background: var(--accent); color: #fff; border: none;
+  padding: 14px 26px; border-radius: 999px;
+  font-family: inherit; font-size: 1rem; font-weight: 600;
+  cursor: pointer; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+  transition: transform var(--ease), box-shadow var(--ease), background var(--ease);
+}
+.btn:hover { transform: translateY(-2px); background: var(--accent-2); box-shadow: 0 14px 30px -16px rgba(60, 95, 166, 0.7); }
+.btn:active { transform: translateY(0); }
+.btn.small { padding: 10px 20px; font-size: 0.95rem; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-2); box-shadow: none; }
+.btn.ghost:hover { background: rgba(30, 42, 68, 0.04); border-color: var(--forest); }
+.btn.lg { padding: 16px 32px; font-size: 1.06rem; }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 54px; align-items: center; padding: 64px 0 72px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 9px; margin-bottom: 26px;
+  background: transparent; color: var(--green); border: 1px solid var(--line-2);
+  padding: 7px 15px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+}
+.eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: none; }
+.hero h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; }
+.hero h1 .accent { color: var(--accent); -webkit-background-clip: initial; background: none; font-style: italic; }
+.hero .sub { margin: 24px 0 34px; font-size: 1.2rem; color: var(--muted); max-width: 42ch; line-height: 1.55; }
+.hero-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hero-note { margin-top: 20px; color: var(--faint); font-size: 0.9rem; }
+
+.fade-up { animation: rise var(--spring) backwards; }
+.fade-up:nth-child(2) { animation-delay: 70ms; }
+.fade-up:nth-child(3) { animation-delay: 140ms; }
+.fade-up:nth-child(4) { animation-delay: 210ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* hero visual: paper "role match" mock reusing the score-ring + bridge motif */
+.hero-art { position: relative; }
+.mock {
+  background: #ffffff; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-lg);
+  animation: float 8s ease-in-out infinite;
+}
+@keyframes float { 50% { transform: translateY(-9px); } }
+.mock + .mock { margin-top: 16px; }
+.mock-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.mock-title { font-family: "Newsreader", serif; font-weight: 600; font-size: 1.25rem; }
+.mock-sector {
+  display: inline-block; margin-top: 8px; background: var(--green-soft); color: var(--green-deep);
+  padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+}
+.ring {
+  position: relative; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--forest-2) calc(var(--p, 80) * 1%), var(--line-2) 0);
+}
+.ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #ffffff; }
+.ring b { position: relative; font-family: "Newsreader", serif; font-size: 1.4rem; font-weight: 600; color: var(--forest); }
+.ring b i { font-size: 0.75rem; color: var(--muted); font-style: normal; }
+.mock-tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 7px; }
+.tag {
+  background: var(--green-soft); color: var(--green-deep); border: 1px solid rgba(51, 71, 122, 0.2);
+  padding: 5px 11px; border-radius: 9px; font-size: 0.8rem; font-weight: 500;
+}
+.tag.gap { background: var(--accent-soft); color: var(--accent); border-color: rgba(60, 95, 166, 0.28); }
+.mock.small { padding: 20px 24px; }
+.mock-bridge { display: flex; align-items: center; gap: 8px; }
+.mock-bridge .step { flex: 1; height: 8px; border-radius: 999px; background: var(--forest-2); }
+.mock-bridge .step.dim { background: var(--line-2); }
+.mock-cap { margin-top: 14px; color: var(--muted); font-size: 0.86rem; }
+
+/* ---------- generic section ---------- */
+section.block { padding: 72px 0; }
+.section-head { max-width: 60ch; margin: 0 auto 48px; text-align: center; }
+.section-head .kicker { color: var(--accent); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.section-head h2 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); margin: 14px 0 14px; }
+.section-head p { color: var(--muted); font-size: 1.1rem; }
+
+/* ---------- stat strip ---------- */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden;
+}
+.stat {
+  background: var(--bg); padding: 28px 24px; text-align: left;
+}
+.stat .v { font-family: "Newsreader", serif; font-weight: 600; font-size: 2.2rem; color: var(--ink); letter-spacing: -0.01em; }
+.stat:nth-child(4) .v { color: var(--accent); }
+.stat .k { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+
+/* ---------- problem (forest panel) ---------- */
+.problem {
+  background: var(--forest); color: var(--bg); border-radius: 24px; padding: 60px;
+  box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+}
+.problem::after { display: none; }
+.problem h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); max-width: 22ch; position: relative; }
+.problem .lead { margin-top: 20px; color: rgba(255, 255, 255, 0.8); font-size: 1.14rem; max-width: 56ch; position: relative; }
+.problem .lead em { color: var(--accent); font-style: italic; }
+.problem-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius-sm); overflow: hidden; position: relative; }
+.problem-card { background: var(--forest); padding: 26px 24px; }
+.problem-card .ic { display: none; }
+.problem-card h3 { font-size: 1.15rem; margin: 0 0 8px; color: var(--bg); font-weight: 600; }
+.problem-card p { color: rgba(255, 255, 255, 0.72); font-size: 0.96rem; }
+
+/* ---------- how it works ---------- */
+.steps {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden;
+}
+.step-card {
+  position: relative; background: #ffffff; padding: 28px 22px;
+  transition: background var(--ease);
+}
+.step-card:hover { background: #fff; }
+.step-num {
+  display: grid; place-items: center; width: auto; height: auto; border-radius: 0;
+  background: none; box-shadow: none;
+  font-family: "Newsreader", serif; font-weight: 600; font-size: 2rem; color: var(--accent);
+  justify-content: start; place-items: start;
+}
+.step-card h3 { font-family: "Newsreader", serif; font-size: 1.2rem; margin: 14px 0 8px; font-weight: 600; }
+.step-card p { color: var(--muted); font-size: 0.94rem; }
+@media (max-width: 920px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- mission ---------- */
+.mission { text-align: center; max-width: 64ch; margin: 0 auto; }
+.mission h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 20px; }
+.mission p { color: var(--muted); font-size: 1.14rem; line-height: 1.6; }
+.mission .pull { color: var(--ink); font-weight: 600; }
+
+/* ---------- final CTA ---------- */
+.cta-final {
+  text-align: center; background: var(--forest); color: var(--bg);
+  border-radius: 24px; padding: 72px 40px; box-shadow: var(--shadow-lg);
+}
+.cta-final h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); max-width: 20ch; margin: 0 auto 18px; }
+.cta-final p { color: rgba(255, 255, 255, 0.8); font-size: 1.12rem; max-width: 48ch; margin: 0 auto 32px; }
+
+/* ---------- footer ---------- */
+.foot { text-align: center; color: var(--faint); padding: 44px 26px 56px; font-size: 0.88rem; border-top: 1px solid var(--line); }
+.foot a { color: var(--accent); font-weight: 600; }
+.foot a:hover { text-decoration: underline; }
+
+/* ---------- reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 640ms ease, transform 640ms cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 36px 0 50px; }
+  .hero .sub { max-width: none; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .problem, .cta-final { padding: 40px 26px; }
+  .problem-grid { grid-template-columns: 1fr; }
+  .nav-link.hide-sm { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- brand logo (uploaded navy mark) — clickable → home ---------- */
+.nav .brand { cursor: pointer; }
+.nav .brand-logo {
+  height: 40px; width: auto; display: block; border-radius: 8px;
+  box-shadow: 0 4px 12px -6px rgba(30, 42, 68, 0.5);
+  transition: transform var(--ease);
+}
+.nav .brand:hover .brand-logo { transform: translateY(-1px); }

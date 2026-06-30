@@ -1,0 +1,36 @@
+{
+  "_comment": "Demo personas for the 'Tell your story' chooser. Deliberately spread across different people, sectors, and skill shapes so the live demo shows the engine has no built-in 'winner' — each story surfaces its own adjacent roles from the transparent scoring. The `story` field is what gets sent into the chat (the same path a real worker takes); expected extraction/roles for each are documented in data/personas/<id>.md. Sectors touched span all four growth areas: advanced_manufacturing, green_energy, healthcare_operations, digital_infrastructure.",
+  "version": 1,
+  "personas": [
+    {
+      "id": "raj_mehta",
+      "name": "Raj Mehta",
+      "age": 48,
+      "former_role": "Logistics Manager",
+      "sector_label": "Operations · Manufacturing & Green Energy",
+      "headline": "24 years in logistics, made redundant by a 3PL platform.",
+      "blurb": "Ran three depots, a fleet of 40, and a £2M budget. Strong on scheduling, supply chain, and negotiation — surfaces production-planning and green-energy supply-chain roles.",
+      "story": "I'm Raj, 48. I spent 24 years in logistics — the last 11 as a logistics manager for a regional distribution firm running three depots. I planned delivery routes for a fleet of 40 vehicles, managed a team of 18 across two shifts, and owned a £2 million annual operations budget. I negotiated rates with haulage subcontractors and pretty much lived in our warehouse management system and a mountain of spreadsheets — I used the numbers to make real-time calls when a route fell over. Six months ago the firm moved to a third-party logistics platform and made my whole layer redundant. I've got a mortgage and two kids. I don't want to start from zero, but I honestly don't know where 24 years of this actually fits anymore."
+    },
+    {
+      "id": "susan_whitfield",
+      "name": "Susan Whitfield",
+      "age": 53,
+      "former_role": "GP Practice & Care Home Administrator",
+      "sector_label": "Administration · Healthcare Operations",
+      "headline": "22 years running healthcare admin, cut in a merger.",
+      "blurb": "Owned CQC compliance, staff rotas, and patient processes. Strong on compliance, scheduling, and communication — surfaces healthcare-operations and patient-coordinator roles.",
+      "story": "I'm Susan, 53. For about 22 years I ran the administrative side of healthcare services — the last nine as practice manager for a busy GP surgery, and before that as administrator at a 60-bed care home. I owned our CQC compliance: I prepped for every inspection, kept our policies and records audit-ready, and we passed each time. I built the staff rotas for around 30 clinical and reception staff across early and late shifts, and I rewrote our booking and onboarding processes when they got clogged — cut our wait-list errors right down. I wrote most of our patient-facing letters and internal procedures, and I was the person families came to when they were upset or a complaint needed calming. I used our practice management system every day, though I wouldn't call myself a tech expert. Last year the surgery merged into a regional group and my role was cut. I've got decades of knowing how to keep a service running — I just need to know where that lands now."
+    },
+    {
+      "id": "denise_okafor",
+      "name": "Denise Okafor",
+      "age": 50,
+      "former_role": "Facilities & Maintenance Supervisor",
+      "sector_label": "Facilities · Digital Infrastructure",
+      "headline": "26 years keeping a 24/7 site running, then automated out.",
+      "blurb": "Ran building and maintenance systems, led nine technicians, owned site safety. Strong on systems, safety, and documentation — surfaces data-centre and infrastructure-ops roles.",
+      "story": "I'm Denise, 50. I spent 26 years in facilities and maintenance, the last 12 as maintenance supervisor for a large distribution centre. I ran the building-management and maintenance systems — HVAC, power, and the CMMS that logged every job — and I led a team of nine technicians across a 24/7 site. Health and safety was mine to own: I kept us compliant with every inspection and wrote the method statements and maintenance runbooks the whole team worked from. I helped run the site risk assessments, though the formal risk sign-off sat above me. I scheduled planned maintenance around production so we never stopped the line, and I was comfortable with the digital tools that ran the place. When the site was automated and consolidated, my position went. I know systems, safety, and keeping critical infrastructure running — I want to find where that's needed next."
+    }
+  ]
+}
